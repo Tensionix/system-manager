@@ -1,8 +1,8 @@
 {
   "schema": "audion.build_licenses.components.v1",
-  "generated_utc": "2026-10-29T01:23:17Z",
-  "project_id": "audion-system-manager",
-  "project_name": "Audion System Manager",
+  "generated_utc": "2026-12-04T03:34:45Z",
+  "project_id": "audion-dev-manager",
+  "project_name": "Audion Dev Manager",
   "scan_root": ".",
   "components": [
     {
@@ -17,7 +17,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "3d0f6f2d850da07452336a6991fb56ea971c20583dfa10ee0d24701f339d1c33",
+      "artifact_sha256": "6d848e33985776c81d0dd3943bd8f1109b91c338afb8b043589e751a16f3ccaf",
       "artifact_path": "Start.exe",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -812,10 +812,10 @@
       "license_fingerprint": "df69c0b431654a22898dfb4920de038f05d29c465b3b5b680b909fdf3ab4440f"
     },
     {
-      "id": "nuget-microsoft.netcore.app.runtime.win-x64",
-      "name": "Microsoft.NETCore.App.Runtime.win-x64",
-      "normalized_name": "microsoft-netcore-app-runtime-win-x64",
-      "version": "10.0.14",
+      "id": "nuget-microsoft.aspnetcore.app.runtime.win-x64",
+      "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+      "normalized_name": "microsoft-aspnetcore-app-runtime-win-x64",
+      "version": "10.0.15",
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "dynamic_library",
@@ -830,20 +830,66 @@
       "source_reference": {
         "type": "upstream_pin",
         "url": "https://github.com/dotnet/dotnet",
-        "version": "10.0.14",
-        "commit": "0427b9abbead3fa64c6655eb4290c537397131fa"
+        "version": "10.0.15",
+        "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+      },
+      "legal_documents": [
+        {
+          "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+          "display_name": "LICENSE.txt",
+          "source_path": "nuget/Microsoft.AspNetCore.App.Runtime.win-x64/10.0.15/LICENSE.txt",
+          "raw_size": 1139
+        },
+        {
+          "sha256": "6f255652633e260317673150a72aae48f33597b3c3c8d7ac3ca7e179add880bc",
+          "display_name": "THIRD-PARTY-NOTICES.TXT",
+          "source_path": "nuget/Microsoft.AspNetCore.App.Runtime.win-x64/10.0.15/THIRD-PARTY-NOTICES.TXT",
+          "raw_size": 56748
+        }
+      ],
+      "metadata": {
+        "deps": [
+          "App/AudionSystemManager.deps.json"
+        ],
+        "runtime_pack": true,
+        "copyright": "© Microsoft Corporation. All rights reserved.",
+        "nuget": "https://www.nuget.org/packages/Microsoft.AspNetCore.App.Runtime.win-x64/10.0.15"
+      },
+      "license_fingerprint": "7196a5017bfb1d23a6138bff4c49d3b0371f4fb8051e1c3bf3cc304549d07072"
+    },
+    {
+      "id": "nuget-microsoft.netcore.app.runtime.win-x64",
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "normalized_name": "microsoft-netcore-app-runtime-win-x64",
+      "version": "10.0.15",
+      "license_summary": "MIT",
+      "license_expression": "MIT",
+      "linkage": "dynamic_library",
+      "source_kind": "dotnet-package",
+      "bundled": true,
+      "optional_runtime": false,
+      "provider": "Microsoft",
+      "artifact_sha256": "",
+      "artifact_path": "",
+      "obligation_class": "permissive",
+      "redistributable": true,
+      "source_reference": {
+        "type": "upstream_pin",
+        "url": "https://github.com/dotnet/dotnet",
+        "version": "10.0.15",
+        "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
       },
       "legal_documents": [
         {
           "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
           "display_name": "LICENSE.TXT",
-          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/LICENSE.TXT",
+          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/LICENSE.TXT",
           "raw_size": 1139
         },
         {
           "sha256": "c6926930d0181fa515076603e1305461b1bce5275a8b35337d75d2eef3acad4a",
           "display_name": "THIRD-PARTY-NOTICES.TXT",
-          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/THIRD-PARTY-NOTICES.TXT",
+          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/THIRD-PARTY-NOTICES.TXT",
           "raw_size": 78041
         }
       ],
@@ -853,7 +899,7 @@
         ],
         "runtime_pack": true,
         "copyright": "© Microsoft Corporation. All rights reserved.",
-        "nuget": "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.14"
+        "nuget": "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.15"
       },
       "license_fingerprint": "cedbe796343121b119bc022839827dadce16619abe9ae08ad9b3d65b240af93c"
     },

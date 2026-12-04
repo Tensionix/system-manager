@@ -1,6 +1,4 @@
-# Audion System Manager — user guide
-
-[Русский](USER_GUIDE_RU.md)
+# Audion Dev Manager — user guide
 
 **Contents**
 
@@ -9,16 +7,37 @@
 - [POWERSHELL 7](#powershell-7)
 - [TERMINAL](#terminal)
 - [PYTHON](#python)
-- [VS CODE](#vs-code)
+- [IDE](#ide)
 - [GIT](#git)
-- [AI CLI](#ai-cli)
+- [AI agents](#ai-agents)
 - [DOWNLOADS](#downloads)
 - [The folder of a portable build](#the-folder-of-a-portable-build)
 - [Where things are](#where-things-are)
 - [Keys](#keys)
 - [Network and privacy](#network-and-privacy)
 
-Audion System Manager is one window for the developer environment on Windows: **PowerShell 7**, **Windows Terminal**, **Python 3.12, 3.13 and 3.14**, **VS Code**, **Git** with **GitHub CLI**, and the agents of the console — **Claude Code**, **Codex**, **Grok Build**. Each program can be installed for the system or unpacked as a portable folder — with every option a package manager does not give, and with the Audion settings. Everything is done with buttons: no black console window, no command-line switches.
+Use the ribbon for Environment, IDE, AI agents, Local AI, WSL & VM and Scenarios. Use the sidebar to choose a product or action.
+The sidebar can collapse to icons. Python 3.12 is the initial primary interpreter. Install 3.13 and 3.14 alongside it.
+The primary Python control selects the version for PATH and `py`. System PowerShell uses the LTS MSI channel, with
+its PATH state and installer option visible on the PowerShell page.
+
+In AI agents, Memory & Sessions exports selected data to ZIP.
+Import accepts ZIP archives and folders with a verified format 1–3 manifest. Markdown memory indexes can merge links to
+local notes. Review the plan before importing and keep the import journal for rollback.
+
+Choose a data-drive folder in WSL & VM. Its `VHDX` folder holds installed distributions, `Backup` holds TAR and VHDX images,
+and `Config` holds WSL settings. Recover from folder previews disks that can be registered in place. If WSL holds a VHDX
+open after stopping its distribution, the Distributions page can authorize an engine shutdown.
+
+In Local AI, open Models and select a data volume. Dev Manager suggests the largest NVMe partition first, then SSD.
+Strata previews the download and Basalt shows the size of its selected weight file. The default local APIs are
+`127.0.0.1:8080` for Strata and `127.0.0.1:8081` for Basalt. Connection checks the model list and saves a separate
+OpenCode v2 configuration. Lemonade uses its official installer and its own model catalog. OpenVINO GenAI and
+llama.cpp offer basic setup and links to lightweight models.
+
+[Русский](USER_GUIDE_RU.md)
+
+In **Scenarios**, run selected installers in order or set up Basalt and write a Markdown handoff for an agent on a client computer. [Scenario guide (Russian)](SCENARIOS_RU.md) · [Subscriptions and API options (Russian)](LLM_PROVIDERS_RU.md) · [Agent skill](../SKILL.md).
 
 ## Starting
 
@@ -30,9 +49,9 @@ A second start from the same folder does not open a second copy but shows the wi
 
 ## The window
 
-**The top row** — two dark pieces: the six sections, and the language and theme on the right. The name and version of the program are in the title bar and in ABOUT.
+**The ribbon** selects the section, language and theme. The title bar and ABOUT show the product name and version.
 
-**The sections** — POWERSHELL 7, TERMINAL, PYTHON, VS CODE, GIT, AI CLI. Each has a colour of its own; the colour of the line under the header shows which one is chosen. Under the name of a section — the version in the mode chosen on its page and the mark of the mode (a screen — for the system, a stick — portable). The dot by the version: green — the latest version, orange — not installed or a newer one is out ("1.132.0 → 1.142.0"), gray — the source did not answer. AI CLI shows a summary instead of a version, "2 of 3 · signed in 2": how many agents are installed and how many are signed in.
+**The sidebar** shows the products and pages in the selected section. Product rows show installed and available versions. A monitor identifies a system installation and a USB drive identifies a portable build. The coloured dot accompanies the installation and update status.
 
 **The page of a section** begins with the mode switch — two buttons in one frame at the top left:
 
@@ -47,9 +66,13 @@ Under it — the cards of the chosen mode in two columns with a line between the
 - the tools **DOWNLOADS** and **ABOUT** (press again to go back to the section); ABOUT holds, besides the facts of the program, the **SETTINGS** card: the font size, the version check at start, the folder of the Audion settings;
 - on the right the two main buttons for the section chosen on top, in the mode chosen on its page: **DOWNLOAD** (the latest version into the Download folder; gray — the latest is downloaded already) and **INSTALL** / **UNPACK** / **UPDATE** (install or unpack with the options of the page; nothing downloaded — downloads first). The line under a button says what exactly it will do.
 
-**The journal** — at the bottom above the buttons; the bar between the page and the journal is dragged with the mouse, and the height of the journal is remembered. Everything the program does is in it, with the output of the installers, pip, WinGet and VS Code. It opens by itself when an operation begins; **Ctrl+J** or **JOURNAL** hide and show it. The journal file of the day and the logs of the installers (msiexec, python.org, VS Code) are in `._runtime\logs`.
+**The journal** opens on the right in a wide window and at the bottom in a narrow one. Drag its divider to resize it.
+Use the chevron or **Ctrl+J** to show or hide it. It opens when an operation starts.
+Daily logs and installer output are stored in `._runtime\logs`.
 
 One long operation at a time: while a download or an install runs, the buttons that would start another are gray. **STOP** stops a download, an unpacking, the install of extensions. An installer running with administrator rights cannot be stopped: an install broken off half-way is worse than one let finish.
+
+**An update** is the same button: **UPDATE** appears when the source has a newer version than the one installed. At an install, an update and an unpacking the author's settings go only into a file that has not changed since the program put it there: one changed in the program itself stays as it is, and the journal says "left as it is". The buttons **CARRY OVER SETTINGS**, **CARRY OVER PROFILE** and **SETTINGS ONLY** put the author's settings over it, the previous file set aside with the date in its name. A portable build is never replaced by an older one: when the version in Download is older than the one in the folder (with no network the file in Download is taken), the unpacking refuses.
 
 ## POWERSHELL 7
 
@@ -67,15 +90,17 @@ One long operation at a time: while a download or an install runs, the buttons t
 
 The choice survives updates: the package keeps it and puts it back at the next install, whoever does it — Microsoft Update or WinGet. What is on now the program reads where the installer itself writes (`HKLM\SOFTWARE\Microsoft\PowerShellCore\InstallerProperties`); the line under the chips says what **INSTALL** will change.
 
-**INSTALL** takes the newest MSI from Download (none — downloads it), checks its SHA-256 against the release and starts msiexec — Windows asks for administrator rights. The same version is installed already — adds the options to it; everything is so already — does nothing. **REINSTALL** installs the package again over it.
+**INSTALL** takes the MSI from `Download` or downloads it, verifies its SHA-256 against the release and starts `msiexec` with a Windows elevation prompt. **REINSTALL** applies the selected options to the installed version. System update status follows the LTS MSI channel. Review the system PATH option before installation and the **PWSH IN PATH** status afterward. Open a new console to use the updated PATH.
+
+Version 1.3.0 could fail with HTTP 404 when it tried to fetch an MSI for stable PowerShell 7.7.0. That release shipped Windows MSIX and ZIP builds. The system version check now follows the dedicated LTS MSI channel.
 
 **Portable.** The zip of the same release is unpacked into a folder (`Portable\PowerShell` beside the program by default; the **Folder** field changes it). The portable PowerShell takes the user's profile and modules from Documents, as the installed one does. **START** opens it in a console of its own.
 
-**The PowerShell profile** is shared by both modes: the script `Documents\PowerShell\Microsoft.PowerShell_profile.ps1` that runs at the start of every window. The Audion profile (`Presets\PowerShell`) — UTF-8 encoding, PSReadLine suggestions from the history as a list, history search with the arrows. **CARRY OVER PROFILE** puts it there (the previous one is set aside with the date in its name), **TAKE FROM THE MACHINE** makes the profile of this machine the preset. With the **Author's settings: the Audion profile** box (ticked by default) the profile is put at every install and unpacking too; without it PowerShell 7 goes in clean and the profile on the machine is left alone.
+**The PowerShell profile** is shared by both modes: the script `Documents\PowerShell\Microsoft.PowerShell_profile.ps1` that runs at the start of every window. The Audion profile (`Presets\PowerShell`) — UTF-8 encoding, PSReadLine suggestions from the history as a list, history search with the arrows. **CARRY OVER PROFILE** puts it there (the previous one is set aside with the date in its name), **TAKE FROM THE MACHINE** makes the profile of this machine the preset. With the **Author's settings: the Audion profile** box (ticked by default) the profile is put at every install and unpacking too, unless you changed it after the program put it there; without it PowerShell 7 goes in clean and the profile on the machine is left alone.
 
 ## TERMINAL
 
-**For the system.** Windows Terminal from the Microsoft Store. Windows 11 has it already and the Store updates it; when it is missing or old, the button by the version installs or updates it through WinGet (the same package, for the user, no administrator rights).
+**For the system.** Windows Terminal from the Microsoft Store. Windows 11 has it already and the Store updates it; when it is missing or old, the button by the version installs or updates it through WinGet (the same package, for the user, no administrator rights). The latest version here is the one WinGet gives: a release reaches it later than GitHub.
 
 The **AUDION SETTINGS** card shows what is in the settings file (`Presets\Terminal\settings.json`: the Audion scheme with the orange cursor #FF9807, the Russian interface, three keyboard shortcuts, PowerShell by default, the Cascadia Mono font) and where it goes: the terminal keeps its settings in different places depending on where it came from (Store, Preview, unpacked). **CARRY OVER SETTINGS** puts the file into every one found; the previous settings are set aside beside them with the date in the name — an ordinary copy brings them back. The file is checked for valid JSON first. If the terminal is open, better close its windows: on exit it may write its state over them. **TAKE FROM THE MACHINE** makes the settings of this machine's terminal the preset — so the preset keeps up with what was changed in the terminal itself.
 
@@ -87,9 +112,9 @@ The **AUDION SETTINGS** card shows what is in the settings file (`Presets\Termin
 
 ## PYTHON
 
-Under the title of the page — **Version**: 3.12, 3.13 or 3.14. The versions stand side by side, each in a folder of its own, with its own installer, archive and latest version at python.org; `py -3.12`, `py -3.14` pick one, `py` without a number the newest one installed. 3.12 is the default: the embedded runtimes of the Audion projects are on it (the wheel tag cp312). The choice is one for both modes and is kept in the settings of the program.
+Use **Version** to choose 3.12, 3.13 or 3.14 for downloading or installation. The installation uses a separate directory for each version, and Python 3.12 is the initial primary interpreter for PATH and plain `py`. Use `py -3.13` or `py -3.14` to run a side-by-side installation by version.
 
-**For the system.** The python.org installer with keys of its own — for all users, into a folder of its own (`C:\Python312`, `C:\Python313` or `C:\Python314` by default — every version has its own: in Program Files every `pip install` runs into an elevation prompt, in its own folder it does not). The keys are the chips of the **INSTALL** card: the path at the front of the system PATH (the Store stub no longer catches `python`), the `py` launcher, tcl/tk; .py associations, Start menu shortcuts, the documentation and the tests are off by default. After the installer the program removes the Store stubs (zero-size python.exe and python3.exe in the profile) and puts a copy of python.exe beside it as python3.exe, checks which python and python3 answer in a new console and updates pip. The stubs are the aliases of App Installer, and Windows brings them back with every update of it; but python3 is then answered by the real Python — its folder stands earlier in PATH than the folder of the stubs. The **Store stubs** line says whether they are shadowed.
+**For the system.** The python.org installer uses a separate directory for each version (`C:\Python312`, `C:\Python313` or `C:\Python314` by default). The installation PATH option applies to the primary version. To change it, select an installed version and apply it explicitly. Dev Manager moves that version and its `Scripts` folder to the front of system PATH and sets `PY_PYTHON` for plain `py`. Check `python --version` and `py --version` in a new console. The **Store stubs** status shows the state of the App Installer aliases.
 
 Why 3.12: the runtimes inside the Audion projects are 3.12, and the wheel tag (cp312) has to match. After 3.12.10 python.org releases 3.12 as sources only, so the latest version here is the latest one with a Windows installer.
 
@@ -97,9 +122,13 @@ The **IN THE SYSTEM** card shows what usually breaks: every Python the registry 
 
 **Portable.** python.org's full archive (`python-3.N.M-amd64.zip`, the one the Python Install Manager takes) is unpacked into the folder of its version (`Portable\Python` for 3.12, `Portable\Python313` and `Portable\Python314` for the others by default): the whole Python with pip, nothing installed, nothing written to the registry. The Doc folder is not unpacked unless the **DOCUMENTATION** chip is on. On an update your packages (`Lib\site-packages` and `Scripts`) move to the new build. The py launcher does not see a portable Python — start it by the full path of python.exe or with **START**.
 
-## VS CODE
+## IDE
 
-**For the system.** Microsoft's installer — **FOR THE MACHINE** (for all users, needs administrator rights) or **INTO THE PROFILE** (no rights, only for you) — with every box of its wizard: the menus of files and folders, associations, `code` in PATH, a desktop shortcut. Then the Audion settings and the extensions. The same or a newer version is installed already — the installer is not run, the settings and the extensions are done. The installer replaces the program, so VS Code has to be closed.
+Choose VS Code, bb, Zed, Passenger, Herdr, Orca or T3 Code in the sidebar. Each page shows its source and available actions. The VS Code extension picker groups extensions by task and puts AI extensions at the top.
+
+### VS Code
+
+**For the system.** Microsoft's installer — **FOR THE MACHINE** (for all users, needs administrator rights) or **INTO THE PROFILE** (no rights, only for you) — with every box of its wizard: the menus of files and folders, associations, `code` in PATH, a desktop shortcut. When VS Code is installed already, the installer is of its kind: one of the other kind would put a second copy beside it; to change the kind, uninstall the installed one first. Then the Audion settings and the extensions. The same or a newer version is installed already — the installer is not run, the settings and the extensions are done. The installer replaces the program, so VS Code has to be closed.
 
 **Portable.** The archive is unpacked into a folder (`Portable\VSCode` by default), with a `data` folder beside Code.exe where the editor keeps its settings and extensions and writes nothing to the profile. The portable VS Code does not update itself — this program updates it: a fresh archive, the program replaced, `data` untouched.
 
@@ -109,7 +138,7 @@ The **IN THE SYSTEM** card shows what usually breaks: every Python the registry 
 
 The extensions come from three lists in `Presets\VSCode`: **CORE** (`extensions.txt`, installed always), **AI AGENTS** (`extensions-ai.txt`: Claude, Codex and Kilo Code by default; Grok by request, a panel over a separate Grok Build CLI) and **BY REQUEST** (`extensions-optional.txt`). Kilo Code takes the models of many providers by an API key or through the Kilo gateway, and the Codex and Grok subscriptions connect to it officially; do not connect a Claude subscription to it — Anthropic does not allow working by it through third-party agents and bans the account for it (Claude in Kilo Code — by an API key only).
 
-What goes in is ticked in a window of its own: on top **Author's settings** and **ripgrep for Todo Tree**, below every extension of the three lists by sections, the buttons **ALL**, **BY THE LISTS** (as the lists mean it) and **CLEAR ALL**, and a count of what is ticked and installed already. The window opens before **INSTALL**, **REINSTALL** and **UNPACK** (its button below starts the install), before **EXTENSIONS ONLY** (without the settings) and by **CHOOSE EXTENSIONS** (the **SAVE** button) — it stands in the card of the install beside the count of what is ticked, under the **Author's settings** box. The ticks are kept in the settings of the program when the window is left by its button; **CANCEL** leaves everything as it was. The tip of a section's name says why exactly these are in it, the tip of a tick gives the full identifier and whether the extension is installed. The lists can be edited (the **LISTS** button): one line — one identifier, a heading `# --- Name ---` opens a section.
+What goes in is ticked in a window of its own: on top **Author's settings** and **ripgrep for Todo Tree**, below every extension of the three lists by sections, the buttons **ALL**, **BY THE LISTS** (as the lists mean it) and **CLEAR ALL**, and a count of what is ticked and installed already. The window opens before **INSTALL**, **REINSTALL** and **UNPACK** (its button below starts the install), before **EXTENSIONS ONLY** (without the settings) and by **CHOOSE EXTENSIONS** (the **SAVE** button) — it stands in the card of the install beside the count of what is ticked, under the **Author's settings** box. The ticks are kept in the settings of the program when the window is left by its button; **CANCEL** or a closed window leave everything as it was and start nothing — the journal says "the install was not started - the window of the choice was closed". **UPDATE** (VS Code is there and a newer version is out) goes without the window: only the program is replaced, the settings and the extensions are left alone — VS Code updates its extensions itself. The tip of a section's name says why exactly these are in it, the tip of a tick gives the full identifier and whether the extension is installed. The lists can be edited (the **LISTS** button): one line — one identifier, a heading `# --- Name ---` opens a section.
 
 ## GIT
 
@@ -119,15 +148,15 @@ What goes in is ticked in a window of its own: on top **Author's settings** and 
 
 **GitHub CLI** (`gh`) is installed in the mode of the page: the MSI of the release for the system or the zip into `Portable\GitHub CLI`, checked against the checksums of the release. **SIGN IN** opens `gh auth login --web` in a console window of its own: gh shows a one-time code, entered in the browser on github.com — after that both `gh` and Git go to GitHub with this sign-in. **SIGN OUT** — `gh auth logout`.
 
-**Git settings** — the preset `Presets\Git\gitconfig` (line endings, long paths, Cyrillic in file names, the editor, branch main, UTF-8). **CARRY OVER SETTINGS** puts the keys into the global settings one by one (`git config --global`): the name, e-mail and sign-in in `~\.gitconfig` stay. The **Author's settings: the Audion gitconfig** box (ticked by default) does it after every install and unpacking too; without it Git goes in clean. Beside each key is what is in force for you now. **TAKE FROM THE MACHINE** makes the global settings of this machine the preset — without the personal and machine ones (user, credential, url, http and anything that looks like an address with a login or a token).
+**Git settings** — the preset `Presets\Git\gitconfig` (line endings, long paths, Cyrillic in file names, the editor, branch main, UTF-8). **CARRY OVER SETTINGS** puts the keys into the global settings one by one (`git config --global`): the name, e-mail and sign-in in `~\.gitconfig` stay. The **Author's settings: the Audion gitconfig** box (ticked by default) does it after every install and unpacking too — except the keys you changed after the program set them: they stay yours; without it Git goes in clean. Beside each key is what is in force for you now. **TAKE FROM THE MACHINE** makes the global settings of this machine the preset — without the personal and machine ones (user, credential, url, http and anything that looks like an address with a login or a token).
 
-## AI CLI
+## AI agents
 
 The agents of the console: **Claude Code**, **Codex**, **Grok Build** and, last, **Antigravity CLI** (`agy`, Google's agent that succeeded Gemini CLI). The section has no modes: the agents live in the user profile and install with no administrator rights.
 
 Each agent shows its version against the latest, its sign-in and its buttons:
 
-- **INSTALL / UPDATE** — with its authors' installer (PowerShell, `irm … | iex`) as their documentation gives it; an installed one is updated with its own command (`claude update`, `grok update`, `agy update`; Codex — with the same installer). The folder of the program is added to the user PATH when the installer did not do it.
+- **INSTALL / UPDATE** — with its authors' installer (PowerShell, `irm … | iex`) as their documentation gives it; an installed one is updated with its own command (`claude update`, `grok update`, `agy update`; Codex — with the same installer). After an update the version is read anew and compared with the latest: when the command failed or the version did not move, the program runs the authors' installer, and when the old version is still there after it, the operation ends failed, not done. The folder of the program is added to the user PATH when the installer did not do it.
 - **SIGN IN** — OAuth in the browser with your subscription: the CLI's own sign-in command runs in a console window of its own (`claude auth login`, `codex login`, `grok login --oauth`). Antigravity CLI has no sign-in command of its own: `agy` itself starts, and with no saved sign-in it opens Google's sign-in page.
 - **SIGN OUT** — sign out of the account (after a question). Antigravity CLI has no such button: sign out with the `/logout` command in `agy` itself.
 - **START** — the agent in a console window of its own.

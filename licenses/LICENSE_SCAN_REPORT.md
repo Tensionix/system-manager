@@ -1,12 +1,12 @@
 # Audion Build Licenses Scan Report
 
-- Project: **Audion System Manager** (`audion-system-manager`)
-- Run: `20261029T012317Z_audion-system-manager_f74cd9ca`
+- Project: **Audion Dev Manager** (`audion-dev-manager`)
+- Run: `20261204T033444Z_audion-dev-manager_dc658632`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
-- Components: 25
-- Bundled: 25
+- Components: 26
+- Bundled: 26
 - Optional runtime: 0
 
 ## Issues
@@ -37,7 +37,8 @@ No issues detected.
 | JetBrains Mono | `UNCHANGED` | 2.211 | 2.211 |
 | Lucide | `UNCHANGED` | 1.48.0 | 1.48.0 |
 | MicroCom.Runtime | `UNCHANGED` | 0.11.6 | 0.11.6 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.14 | 10.0.14 |
+| Microsoft.AspNetCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
 | Simple Icons | `UNCHANGED` | 16.32.0 | 16.32.0 |
 | SkiaSharp | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | SkiaSharp.NativeAssets.Win32 | `UNCHANGED` | 3.119.4 | 3.119.4 |

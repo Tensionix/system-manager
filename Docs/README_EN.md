@@ -1,8 +1,8 @@
-# Audion System Manager
+# Audion Dev Manager
 
 [English README](README_EN.md) · [User Guide](USER_GUIDE_EN.md) | [Русский README](README_RU.md) · [Руководство](USER_GUIDE_RU.md)
 
-One window for the developer environment on Windows: **PowerShell 7**, **Windows Terminal**, **Python 3.12, 3.13 and 3.14**, **VS Code**, **Git** with **GitHub CLI**, and the agents of the console **Claude Code**, **Codex**, **Grok Build**, **Antigravity CLI**. Each program can be installed for the system or unpacked as a portable folder — with every option a package manager does not give, and with the Audion settings. With buttons: no black console window, no command-line switches.
+Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
 
 ## Why
 
@@ -10,16 +10,20 @@ A package manager installs a program but does not set it up. An installer wizard
 
 | Section | For the system | Portable |
 |---|---|---|
-| POWERSHELL 7 | the MSI for the whole machine with every option: Explorer menus, PATH, event log, updates through Microsoft Update; the Audion profile | the zip of the release in a folder |
+| POWERSHELL 7 | LTS MSI for the whole machine with an explicit `pwsh` PATH option | release ZIP with the Audion profile |
 | TERMINAL | Windows Terminal from the Store (or through WinGet) and the Audion settings in every terminal found; the default terminal; Cascadia Nerd Font | the zip of the release in a folder, settings beside it |
-| PYTHON | 3.12, 3.13 or 3.14, side by side: the python.org installer for all users, every version into its own folder, the path at the front of PATH, the py launcher, no Store stubs; pip of every Python | python.org's full archive with pip |
-| VS CODE | the installer for the machine or the profile with every box of its wizard, the settings, keys and snippets, the extensions by the lists | the archive in a folder with its data folder, updated without losing the settings |
+| PYTHON | 3.12 is the initial primary version for PATH and `py`. Install 3.13 and 3.14 alongside it in separate folders and choose the primary interpreter explicitly | python.org's full archive with pip |
+| IDE | VS Code with settings and grouped extensions, plus bb, Zed, Passenger, Herdr, Orca and T3 Code | VS Code archive with its `data` folder |
 | GIT | Git for Windows with every box of its wizard; GitHub CLI with sign-in in the browser; the Audion Git settings, the personal ones left alone | PortableGit in a folder, GitHub CLI beside it |
 
-The **AI CLI** section installs and updates Claude Code, Codex, Grok Build and Antigravity CLI with their authors' installers, and signs in and out with your subscription (OAuth in the browser) by a button for each.
+**AI agents** installs Claude Code, Codex, Grok Build, Antigravity CLI and OpenCode and transfers agent memory and sessions. See the [provider guide in Russian](LLM_PROVIDERS_RU.md) for documented sign-in methods and API options.
 
-Administrator rights are asked for only for an install for the whole machine — by the UAC prompt of the installer. Downloads go to `Download`, portable builds to `Portable`: **the folder can be carried to another machine whole**.
+**Local AI** sets up Strata, Basalt, Lemonade, OpenVINO GenAI and llama.cpp and helps choose a data volume and configure clients. **WSL & VM** covers distribution setup, TAR/VHDX import and export, and virtual machine modes.
+
+Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Downloads go to `Download` and portable builds to `Portable`.
 
 ## Starting
 
 `Start.exe`. The details are in the [user guide](USER_GUIDE_EN.md).
+
+Use [the agent skill](../SKILL.md) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.

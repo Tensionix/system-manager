@@ -1,7 +1,7 @@
 SOURCE CODE AND UPSTREAM AVAILABILITY
 ================================================================================
 
-Project: Audion System Manager (audion-system-manager)
+Project: Audion Dev Manager (audion-dev-manager)
 
 This file is generated from component profiles. It is an engineering
 record and does not replace review of the applicable license terms.
@@ -122,10 +122,16 @@ Method: upstream_pin
 version: 0.11.6
 url: https://github.com/kekekeks/MicroCom
 
-Component: Microsoft.NETCore.App.Runtime.win-x64
-Version/profile: 10.0.14
+Component: Microsoft.AspNetCore.App.Runtime.win-x64
+Version/profile: 10.0.15
 Method: upstream_pin
-version: 10.0.14
+version: 10.0.15
+url: https://github.com/dotnet/dotnet
+
+Component: Microsoft.NETCore.App.Runtime.win-x64
+Version/profile: 10.0.15
+Method: upstream_pin
+version: 10.0.15
 url: https://github.com/dotnet/dotnet
 
 Component: Simple Icons
