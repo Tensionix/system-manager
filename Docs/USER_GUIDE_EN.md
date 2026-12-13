@@ -2,6 +2,9 @@
 
 **Contents**
 
+- [First launch](#first-launch)
+- [Local AI → Servers](#local-ai--servers)
+- [Local chat, IDE API and Codex MCP](#local-chat-ide-api-and-codex-mcp)
 - [Single-PC workspace](#single-pc-workspace)
 - [Model downloads](#model-downloads)
 - [Starting](#starting)
@@ -17,6 +20,22 @@
 - [Where things are](#where-things-are)
 - [Keys](#keys)
 - [Network and privacy](#network-and-privacy)
+
+## First launch
+
+Run **Start.exe**. For a new local installation open **Scenarios → Local Agent**, confirm the GPU, choose a model directory and review the download size before installing. The default client is BB with Pi. Use **BB LOCAL** to launch it with the configured environment.
+
+At 1920 × 1080 with 150% scaling the journal can share the window with the selected page. Collapse the sidebar for more space. The progress bar stays under the tabs when you switch sections. Hover effects follow the Windows animation setting.
+
+## Local AI → Servers
+
+Select Basalt, llama.cpp or Strata Terminal, the model and device. Choose the parent model directory on a data drive. Adjust the context and port (defaults 16K and 8081), then click Start. Web opens automatically once ready unless unchecked. Use Web to reopen the chat. The llama.cpp profile uses Llama Chat. Basalt and Strata open a local text chat on a temporary port, with a separate dashboard button for Basalt. Copy API and Model ID for an IDE running on the same host. Stop the server before switching models. Closing a browser tab leaves the engine running. Closing Dev Manager normally ends the panel session.
+
+## Local chat, IDE API and Codex MCP
+
+Choose an NVIDIA GPU and the model folder in Scenarios → Workspace, then use IDE · MCP ↓. Python 3.12 and the portable engines are required. Under IDE · Local AI, copy the chat or API command and run it in PowerShell on the GPU host. Chat uses `/reset` and `/exit`. API mode prints its loopback URL and a session-specific model ID for Chat Completions clients. Press Enter to stop. Both modes run independently of Codex. Check IDE extensions and logging separately.
+
+Under Codex · Local AI, check the files, connect MCP and start a fresh chat. Verify the host with `audion_status` before `audion_ask` or `audion_vision`. For Vision, put a single regular PNG or JPEG up to 16 MiB under `Vision-Inbox` inside the model folder and pass its filename. Tool inputs and outputs are visible to Codex. Use standalone chat for private material. [Profiles and commands (Russian)](CODEX_LOCAL_RU.md).
 
 Use the ribbon for Environment, IDE, AI agents, Local AI, WSL & VM and Scenarios. Use the sidebar to choose a product or action.
 The sidebar can collapse to icons. Python 3.12 is the initial primary interpreter. Install 3.13 and 3.14 alongside it.
@@ -52,7 +71,7 @@ Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a 
 5. Start the local profile. Workspace initially uses port 8080. The separate Basalt server uses local port 8081 by default. Check the address displayed in the summary before configuring the IDE. For llama.cpp, use a suitable llama-server.exe on PATH or in Portable\llama.cpp. Workspace shows the resolved server path and skips WinGet if the server is available. Compare the IQ3_S base and IQ3_S + LoRA profiles with the same harness. Stop the first server before starting the second. Check API compares the model ID on /v1/models. Test a real request and a tool call in the IDE separately.
 6. Save the JSON profile privately. It contains machine paths and a device UUID. Give local Codex a separate CODEX_HOME without ChatGPT credentials.
 
-On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark) or Qwen4 NVFP4 (DFlash 2). For Strata start with Inkling ISTA-DASLab IQ3_S without a draft. The default 16K context covers both input and output. Select up to 128K or enter a custom value. Restart the model after changes and update the IDE profile. The client can use less than the server limit. For a persistent Basalt server apply the updated plan and re-export the client instructions.
+On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark) or Qwen4 NVFP4 (DFlash 2). For Strata start with Inkling ISTA-DASLab IQ3_S without a draft. The default 16K context covers both input and output. Select a preset up to 1M, including 256K and 512K, or enter 2,048 to 1,048,576 tokens. Check model and engine support, free memory and the client limit before increasing the window. Restart the model after changes and update the IDE profile. The client can use less than the server limit. For a persistent Basalt server apply the updated plan and re-export the client instructions.
 
 ## Model downloads
 
@@ -96,11 +115,15 @@ A second start from the same folder does not open a second copy but shows the wi
 
 Under it — the cards of the chosen mode in two columns with a line between them; both columns belong to the mode chosen by the switch. On the left, what there is: the state (what is installed, where, which version is the latest, what lies in the downloads). On the right, what to do with it: the install options, and in the portable mode the folder and **UNPACKING** (how the build is unpacked from the archive in Download, its buttons). The cards both modes share — the PowerShell profile, the terminal font, the VS Code settings and extensions, GitHub CLI and the Git settings — stand in the same columns. In AI CLI the agents go left and right by turns; in ABOUT the program is on the left, the settings, keys and licence on the right. In a narrow window the columns stand one under the other: the left one first, then the right one.
 
-**At the bottom**, always:
+**F1 DOCS** (this guide) and **ABOUT** are at the top right next to the language and theme controls. In a narrow window, look for the book and information icons. ABOUT includes settings for font size, startup version checks and the Audion settings folder.
 
-- the status line: **F1 DOCS** (this guide), the last message, the progress of an operation with **STOP**, and **JOURNAL**;
-- the tools **DOWNLOADS** and **ABOUT** (press again to go back to the section); ABOUT holds, besides the facts of the program, the **SETTINGS** card: the font size, the version check at start, the folder of the Audion settings;
-- on the right the two main buttons for the section chosen on top, in the mode chosen on its page: **DOWNLOAD** (the latest version into the Download folder; gray — the latest is downloaded already) and **INSTALL** / **UNPACK** / **UPDATE** (install or unpack with the options of the page; nothing downloaded — downloads first). The line under a button says what exactly it will do.
+**The footer** uses one row with **DOWNLOADS** on the left and **JOURNAL** on the right. Click DOWNLOADS or ABOUT again to return to the section.
+
+The middle shows the latest message and available actions. **DOWNLOAD** saves the latest version to the Download folder. **INSTALL**, **UNPACK** or **UPDATE** uses the options on the current page and downloads missing files first.
+
+During an operation, the middle shows its name and **STOP**. The progress bar below the top tabs stays visible across sections. A moving segment indicates that the total is unknown.
+
+Blue buttons download files, green buttons install software, amber buttons update it and coral buttons flag removal. Hovering over the ribbon or sidebar highlights the button. The glint runs once and follows the Windows animation setting.
 
 **The journal** opens on the right in a wide window and at the bottom in a narrow one. Drag its divider to resize it.
 Use the chevron or **Ctrl+J** to show or hide it. It opens when an operation starts.

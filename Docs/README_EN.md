@@ -4,6 +4,24 @@
 
 Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
 
+## Starting
+
+`Start.exe`. The details are in the [user guide](USER_GUIDE_EN.md).
+
+1. For a new installation open **Scenarios → Local Agent**. Check the engine, destination and download size. Start with one model.
+2. For chat open **Local AI → Servers**, select a model, click **Start**, then **Web**. Use **BB LOCAL** to launch BB with Pi.
+3. For a one-off Codex task connect MCP and verify the host with `audion_status`.
+
+Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
+
+From the extracted folder, use PowerShell to check hardware, available profiles and MCP registration. These commands do not install anything or load weights.
+
+```powershell
+.\App\AudionSystemManager.exe --workspace inventory | Out-String
+.\App\AudionSystemManager.exe --workspace catalog | Out-String
+.\App\AudionSystemManager.exe --local-ai registration | Out-String
+```
+
 ## Single-PC workspace
 
 Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
@@ -32,9 +50,3 @@ A package manager installs a program but does not set it up. An installer wizard
 **Local AI** sets up Strata, Basalt, Lemonade, OpenVINO GenAI and llama.cpp and helps choose a data volume and configure clients. **WSL & VM** covers distribution setup, TAR/VHDX import and export, and virtual machine modes.
 
 Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Installers go to `Download` and portable builds to `Portable`. Transfer model files separately and select the device and folder again on the destination PC.
-
-## Starting
-
-`Start.exe`. The details are in the [user guide](USER_GUIDE_EN.md).
-
-Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
