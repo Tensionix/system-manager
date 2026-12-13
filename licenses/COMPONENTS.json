@@ -1,6 +1,6 @@
 {
   "schema": "audion.build_licenses.components.v1",
-  "generated_utc": "2026-12-13T10:36:00Z",
+  "generated_utc": "2026-12-13T11:34:40Z",
   "project_id": "audion-dev-manager",
   "project_name": "Audion Dev Manager",
   "scan_root": ".",
@@ -17,7 +17,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "fc2c0a130cd29e05561e83faf822a4611a06065d409dcef2d5d5122392ad4ef1",
+      "artifact_sha256": "efcc20e7d4f33fa7f99af2b7e50df67bf4f56626e112f72dfaa856945328c103",
       "artifact_path": "Start.exe",
       "obligation_class": "permissive",
       "redistributable": true,

@@ -2,6 +2,7 @@
 
 **Contents**
 
+- [Scenarios → Portable kit](#scenarios--portable-kit)
 - [First launch](#first-launch)
 - [Local AI → Servers](#local-ai--servers)
 - [Local chat, IDE API and Codex MCP](#local-chat-ide-api-and-codex-mcp)
@@ -20,6 +21,14 @@
 - [Where things are](#where-things-are)
 - [Keys](#keys)
 - [Network and privacy](#network-and-privacy)
+
+## Scenarios → Portable kit
+
+Check each model you need or check an engine to select the entire group. Choose for the target GPU. Basalt requires SM 12.0. Select your Models folder. The app looks for `Audion Dev Manager\Portable` beside Models and falls back to its own Portable directory. You can override this path.
+
+Add llama.cpp Vision projectors or Gemma MTP as needed. Shared weights are counted once. Choose a new folder on a local non-system drive. The picker appends AI to its parent. Review space and missing files, then click **Build**. Install missing components separately in Local AI.
+
+The copy includes Dev Manager and selected runtimes. After transfer, install the NVIDIA driver, run **Verify.cmd** before updating anything, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata Qwen4. Strata may request extra files on first use. Configure IDEs, accounts and MCP separately.
 
 ## First launch
 
