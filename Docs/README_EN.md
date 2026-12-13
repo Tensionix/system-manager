@@ -6,11 +6,14 @@ Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL 
 
 ## Scenarios → Portable kit
 
-Check each model you need or check an engine to select the entire group. Choose for the target GPU. Basalt requires SM 12.0. Select your Models folder. The app looks for `Audion Dev Manager\Portable` beside Models and falls back to its own Portable directory. You can override this path.
+To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
 
-Add llama.cpp Vision projectors or Gemma MTP as needed. Shared weights are counted once. Choose a new folder on a local non-system drive. The picker appends AI to its parent. Review space and missing files, then click **Build**. Install missing components separately in Local AI.
+1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
+2. For llama.cpp you can include Vision projectors and Gemma MTP. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
+3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
+4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata with Qwen4.
 
-The copy includes Dev Manager and selected runtimes. After transfer, install the NVIDIA driver, run **Verify.cmd** before updating anything, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata Qwen4. Strata may request extra files on first use. Configure IDEs, accounts and MCP separately.
+Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
 
 ## Starting
 
@@ -18,7 +21,7 @@ The copy includes Dev Manager and selected runtimes. After transfer, install the
 
 1. For a new installation open **Scenarios → Local Agent**. Check the engine, destination and download size. Start with one model.
 2. For chat open **Local AI → Servers**, select a model, click **Start**, then **Web**. Use **BB LOCAL** to launch BB with Pi.
-3. For a one-off Codex task connect MCP and verify the host with `audion_status`.
+3. For a one-off Codex task connect [MCP (Russian)](CODEX_LOCAL_RU.md) and verify the host with `audion_status`.
 
 Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
 
@@ -32,8 +35,9 @@ From the extracted folder, use PowerShell to check hardware, available profiles 
 
 ## Single-PC workspace
 
-Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
+[Inkling 2 Mini on the RTX 5070 (Russian)](LOCAL_AI_TESTS_RU.md) covers weights, engines, throughput, memory usage and harness tests.
 
+Open **Scenarios → Workspace** and choose a device, one IDE and the agents you need. The star marks the lead agent. Changing the IDE refreshes sign-in options. **No cloud** clears cloud agents. Turn off local inference to skip the engine and weights. Hand off tasks manually.
 
 ## Model downloads
 
@@ -49,12 +53,12 @@ A package manager installs a program but does not set it up. An installer wizard
 |---|---|---|
 | POWERSHELL 7 | LTS MSI for the whole machine with an explicit `pwsh` PATH option | release ZIP with the Audion profile |
 | TERMINAL | Windows Terminal from the Store (or through WinGet) and the Audion settings in every terminal found; the default terminal; Cascadia Nerd Font | the zip of the release in a folder, settings beside it |
-| PYTHON | 3.12 is the initial primary version for PATH and `py`. Install 3.13 and 3.14 alongside it in separate folders and choose the primary interpreter explicitly | python.org's full archive with pip |
+| PYTHON | 3.12 is the initial primary version for PATH and `py`. Install 3.13 and 3.14 in separate folders. Use `py -3.13` or `py -3.14` to run them. Choose the primary interpreter explicitly | python.org's full archive with pip |
 | IDE | VS Code with settings and grouped extensions, plus bb, Zed, Passenger, Herdr, Orca and T3 Code | VS Code archive with its `data` folder |
 | GIT | Git for Windows with every box of its wizard; GitHub CLI with sign-in in the browser; the Audion Git settings, the personal ones left alone | PortableGit in a folder, GitHub CLI beside it |
 
-**AI agents** installs Claude Code, Codex, Grok Build, Antigravity CLI and OpenCode and transfers agent memory and sessions. See the [provider guide in Russian](LLM_PROVIDERS_RU.md) for documented sign-in methods and API options.
+**AI agents** lets you install Claude Code, Codex, Grok Build and Antigravity CLI, sign in and transfer memory and sessions. For OpenCode, use **Scenarios → Install → OpenCode**. See the [provider guide in Russian](LLM_PROVIDERS_RU.md) for documented sign-in methods and API options.
 
 **Local AI** sets up Strata, Basalt, Lemonade, OpenVINO GenAI and llama.cpp and helps choose a data volume and configure clients. **WSL & VM** covers distribution setup, TAR/VHDX import and export, and virtual machine modes.
 
-Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Installers go to `Download` and portable builds to `Portable`. Transfer model files separately and select the device and folder again on the destination PC.
+Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Installers go to `Download` and portable builds to `Portable`. The portable kit includes the selected weights. If you copy only the program folder, transfer the models separately. Check the device and model path on the target PC.

@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Dev Manager** (`audion-dev-manager`)
-- Run: `20261213T113439Z_audion-dev-manager_16ff5537`
+- Run: `20261213T114505Z_audion-dev-manager_69441a6f`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**

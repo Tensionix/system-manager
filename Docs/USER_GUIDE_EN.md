@@ -24,27 +24,20 @@
 
 ## Scenarios → Portable kit
 
-Check each model you need or check an engine to select the entire group. Choose for the target GPU. Basalt requires SM 12.0. Select your Models folder. The app looks for `Audion Dev Manager\Portable` beside Models and falls back to its own Portable directory. You can override this path.
+To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
 
-Add llama.cpp Vision projectors or Gemma MTP as needed. Shared weights are counted once. Choose a new folder on a local non-system drive. The picker appends AI to its parent. Review space and missing files, then click **Build**. Install missing components separately in Local AI.
+1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
+2. For llama.cpp you can include Vision projectors and Gemma MTP. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
+3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
+4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata with Qwen4.
 
-The copy includes Dev Manager and selected runtimes. After transfer, install the NVIDIA driver, run **Verify.cmd** before updating anything, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata Qwen4. Strata may request extra files on first use. Configure IDEs, accounts and MCP separately.
+Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
 
 ## First launch
 
 Run **Start.exe**. For a new local installation open **Scenarios → Local Agent**, confirm the GPU, choose a model directory and review the download size before installing. The default client is BB with Pi. Use **BB LOCAL** to launch it with the configured environment.
 
 At 1920 × 1080 with 150% scaling the journal can share the window with the selected page. Collapse the sidebar for more space. The progress bar stays under the tabs when you switch sections. Hover effects follow the Windows animation setting.
-
-## Local AI → Servers
-
-Select Basalt, llama.cpp or Strata Terminal, the model and device. Choose the parent model directory on a data drive. Adjust the context and port (defaults 16K and 8081), then click Start. Web opens automatically once ready unless unchecked. Use Web to reopen the chat. The llama.cpp profile uses Llama Chat. Basalt and Strata open a local text chat on a temporary port, with a separate dashboard button for Basalt. Copy API and Model ID for an IDE running on the same host. Stop the server before switching models. Closing a browser tab leaves the engine running. Closing Dev Manager normally ends the panel session.
-
-## Local chat, IDE API and Codex MCP
-
-Choose an NVIDIA GPU and the model folder in Scenarios → Workspace, then use IDE · MCP ↓. Python 3.12 and the portable engines are required. Under IDE · Local AI, copy the chat or API command and run it in PowerShell on the GPU host. Chat uses `/reset` and `/exit`. API mode prints its loopback URL and a session-specific model ID for Chat Completions clients. Press Enter to stop. Both modes run independently of Codex. Check IDE extensions and logging separately.
-
-Under Codex · Local AI, check the files, connect MCP and start a fresh chat. Verify the host with `audion_status` before `audion_ask` or `audion_vision`. For Vision, put a single regular PNG or JPEG up to 16 MiB under `Vision-Inbox` inside the model folder and pass its filename. Tool inputs and outputs are visible to Codex. Use standalone chat for private material. [Profiles and commands (Russian)](CODEX_LOCAL_RU.md).
 
 Use the ribbon for Environment, IDE, AI agents, Local AI, WSL & VM and Scenarios. Use the sidebar to choose a product or action.
 The sidebar can collapse to icons. Python 3.12 is the initial primary interpreter. Install 3.13 and 3.14 alongside it.
@@ -69,9 +62,30 @@ llama.cpp offer basic setup and links to lightweight models.
 
 In **Scenarios**, run selected installers in order or set up Basalt and write a Markdown handoff for an agent on a client computer. [Scenario guide (Russian)](SCENARIOS_RU.md) · [Subscriptions and API options (Russian)](LLM_PROVIDERS_RU.md). The archive includes the agent instructions in `SKILL.md` at its root.
 
+## Local AI → Servers
+
+1. Select Basalt, llama.cpp or Strata Terminal, a model and a device. Choose the parent model directory on a data drive, such as `D:\AI\Models`. It contains the `Basalt` and `llama.cpp` folders.
+2. The panel defaults to a 16K context and port 8081. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the chat opens when the server is ready. Click **Web** to reopen it.
+3. llama.cpp uses Llama Chat. For Basalt and Strata, Dev Manager opens its own chat on a temporary local port. Basalt has a separate dashboard button. For an IDE on the same PC, copy **API** and **Model ID**. With port 8081, the API address is `http://127.0.0.1:8081/v1`. The chat address may differ.
+4. Closing the browser tab leaves the server running. Click **Stop** before switching models, context or port. Closing Dev Manager normally ends the panel session. Manage the persistent server separately under **Scenarios → Basalt Server**.
+
+## Local chat, IDE API and Codex MCP
+
+In **Scenarios → Workspace**, select an NVIDIA GPU and the model folder. Click **IDE · MCP ↓**. The helper commands require Python 3.12 and portable Basalt or llama.cpp. Use the server panel for Strata.
+
+- **Chat without Codex.** In **IDE · Local AI**, select a profile, copy the chat command and run it in PowerShell on the GPU host. In text chat, `/reset` clears the conversation and `/exit` ends the session.
+- **IDE API.** In the same panel, copy the API command and run it in PowerShell. Copy the printed Base URL and Model into a Chat Completions client. Check the new model ID after a restart. Press Enter to stop.
+- **Codex.** In **Codex · Local AI**, check the files and connect MCP. Start a fresh chat. Verify the host with `audion_status`, then use `audion_ask` for text or `audion_vision` for an image. For Vision, put one PNG or JPEG up to 16 MiB in the `Vision-Inbox` subfolder of the model directory. Pass only the filename. Register MCP separately on each PC.
+
+Codex can see MCP inputs and results. Use direct chat in a local terminal for confidential data. Check IDE logs and extensions separately. [Profiles, commands and connection checks in Russian](CODEX_LOCAL_RU.md).
+
 ## Single-PC workspace
 
-Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
+[Inkling and Qwen4 compared (Russian)](LOCAL_AI_COMPARISON_RU.md) covers media tasks, text checks, accelerators and the 128K context test.
+
+[Inkling 2 Mini on the RTX 5070 (Russian)](LOCAL_AI_TESTS_RU.md) covers engine selection, weights, throughput, memory use and harness tests.
+
+In **Scenarios → Workspace**, select a device, one IDE and the agents you need. The star marks the lead agent. Changing the IDE refreshes the available sign-in methods. **No cloud** clears cloud agents. For an IDE-only setup, turn off local inference. Hand off tasks manually.
 
 1. Choose a detected NVIDIA device or CPU. A saved profile records the GPU UUID. Recreate the selection if the device is unavailable on another computer.
 2. Select a model, harness and package. A merged Inkling file already includes its specialization. In llama.cpp, choose IQ3_S alone or add one LoRA for the selected harness. Qwen4 on Strata needs one n-gram table. Basalt uses a single native file. No automatic safetensors conversion is performed.
@@ -80,7 +94,11 @@ Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a 
 5. Start the local profile. Workspace initially uses port 8080. The separate Basalt server uses local port 8081 by default. Check the address displayed in the summary before configuring the IDE. For llama.cpp, use a suitable llama-server.exe on PATH or in Portable\llama.cpp. Workspace shows the resolved server path and skips WinGet if the server is available. Compare the IQ3_S base and IQ3_S + LoRA profiles with the same harness. Stop the first server before starting the second. Check API compares the model ID on /v1/models. Test a real request and a tool call in the IDE separately.
 6. Save the JSON profile privately. It contains machine paths and a device UUID. Give local Codex a separate CODEX_HOME without ChatGPT credentials.
 
-On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark) or Qwen4 NVFP4 (DFlash 2). For Strata start with Inkling ISTA-DASLab IQ3_S without a draft. The default 16K context covers both input and output. Select a preset up to 1M, including 256K and 512K, or enter 2,048 to 1,048,576 tokens. Check model and engine support, free memory and the client limit before increasing the window. Restart the model after changes and update the IDE profile. The client can use less than the server limit. For a persistent Basalt server apply the updated plan and re-export the client instructions.
+On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark) or Qwen4 NVFP4 (DFlash 2). For Strata start with Inkling ISTA-DASLab IQ3_S without a draft. Saved profiles keep your previous selection.
+
+The default 16K context (16,384 tokens) covers both input and output. Select a preset up to 1M, including 256K and 512K, or enter 2,048 to 1,048,576 tokens. Check model and engine support, free memory and the client limit before increasing the window. Restart the model after changes and update the IDE profile. The client can use less than the server limit. For a persistent Basalt server apply the updated plan and re-export the client instructions.
+
+To compare compact Strata weights, try ISTA-DASLab IQ3_S with and without DFlash 2. The former adds a separate dflash2.safetensors file. DFlash proposes tokens for the main model to verify. For Codex specialization choose Codex Q8_0 merged or a single LoRA with a compatible base.
 
 ## Model downloads
 
@@ -101,11 +119,11 @@ On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark
 
 ### Other packages
 
-Use Strata SQ-10 10.47 GB for a local file or SQ-10 Local AI for an engine-managed installation. DFlash 2 is an optional draft model without Codex specialization. Magnitude and Strata Qwen4 packages require matching to the installed runtime. Closing Dev Manager stops temporary llama.cpp and Basalt processes. Stop Strata explicitly. The persistent Basalt server has separate controls.
+For Inkling-2-Mini-SQ-10.strata choose Strata · SQ-10 · 10.47 GB. It runs one local file without DFlash. Strata may add tokenizer files on first launch. Choose Strata · SQ-10 · Local AI for an engine-managed installation. DFlash 2 is an optional draft model without Codex specialization. In Workspace, check that Magnitude and Strata Qwen4 packages match the installed runtime. The portable kit includes **Qwen4.cmd** for Strata with Qwen4. Closing Dev Manager stops temporary llama.cpp and Basalt processes. Stop Strata explicitly. The persistent Basalt server has separate controls.
 
 ## Starting
 
-Start **Start.exe**. The program runs with the rights of an ordinary user. Administrator rights are needed only for an install for the whole machine (PowerShell 7, Python for all users, VS Code "for the machine"): Windows asks for them with a UAC prompt at the moment the installer starts, and only for it. Declined — nothing is installed and nothing changes. Downloads, portable builds, the settings of the terminal and the editor, the extensions need no rights.
+Run **Start.exe** as a standard user. Windows displays a UAC prompt for system changes such as installing PowerShell 7, Python or VS Code for all users or configuring a Basalt firewall rule. Downloads, unpacking into a writable folder, editor settings and extensions normally need no elevation.
 
 The language is taken from the system at the first start (Russian on a Russian Windows, English on any other). **RU | EN** at the top right switch it, the moon and the sun switch the theme. The font size (**a | A | A+**) is in **ABOUT**, the **SETTINGS** card. The choice is remembered.
 
@@ -220,6 +238,8 @@ What goes in is ticked in a window of its own: on top **Author's settings** and 
 
 ## AI agents
 
+For chat transfers, open **Memory & Sessions**. To install OpenCode, use **Scenarios → Install → OpenCode**.
+
 The agents of the console: **Claude Code**, **Codex**, **Grok Build** and, last, **Antigravity CLI** (`agy`, Google's agent that succeeded Gemini CLI). The section has no modes: the agents live in the user profile and install with no administrator rights.
 
 Each agent shows its version against the latest, its sign-in and its buttons:
@@ -263,4 +283,8 @@ The **Folder** field of the portable mode takes a path on Enter or when you leav
 
 ## Network and privacy
 
-The program talks only to the sources of the programs themselves: GitHub (PowerShell, Windows Terminal, Git, GitHub CLI, Cascadia), python.org, Microsoft's update service (VS Code), the Visual Studio Marketplace (extensions — through VS Code itself), WinGet and the installers of the agents (claude.ai, chatgpt.com, x.ai). The answer about versions is kept for six hours; the **CHECK VERSIONS AT START** chip in ABOUT switches the check at start off. Nothing is collected and nothing is sent anywhere.
+Dev Manager contacts software and model sources for version checks and downloads. These include GitHub, WinGet, vendor sites and Hugging Face. It caches version results for six hours. To disable automatic checks, turn off **About → Check versions at start**.
+
+Use direct chat for local conversations without a cloud agent. Codex sees requests and responses sent through MCP. IDEs, extensions and cloud agents may send data according to their settings. For use on one PC, keep the API on `127.0.0.1`. Other processes on that computer can reach it.
+
+If a download stalls, check your connection and whether the source is accessible through a VPN. You can download the installer from the vendor and install or update the program manually.
