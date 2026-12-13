@@ -2,6 +2,8 @@
 
 **Contents**
 
+- [Single-PC workspace](#single-pc-workspace)
+- [Model downloads](#model-downloads)
 - [Starting](#starting)
 - [The window](#the-window)
 - [POWERSHELL 7](#powershell-7)
@@ -37,7 +39,41 @@ llama.cpp offer basic setup and links to lightweight models.
 
 [Русский](USER_GUIDE_RU.md)
 
-In **Scenarios**, run selected installers in order or set up Basalt and write a Markdown handoff for an agent on a client computer. [Scenario guide (Russian)](SCENARIOS_RU.md) · [Subscriptions and API options (Russian)](LLM_PROVIDERS_RU.md) · [Agent skill](../SKILL.md).
+In **Scenarios**, run selected installers in order or set up Basalt and write a Markdown handoff for an agent on a client computer. [Scenario guide (Russian)](SCENARIOS_RU.md) · [Subscriptions and API options (Russian)](LLM_PROVIDERS_RU.md). The archive includes the agent instructions in `SKILL.md` at its root.
+
+## Single-PC workspace
+
+Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
+
+1. Choose a detected NVIDIA device or CPU. A saved profile records the GPU UUID. Recreate the selection if the device is unavailable on another computer.
+2. Select a model, harness and package. A merged Inkling file already includes its specialization. In llama.cpp, choose IQ3_S alone or add one LoRA for the selected harness. Qwen4 on Strata needs one n-gram table. Basalt uses a single native file. No automatic safetensors conversion is performed.
+3. Check the software list before installation. Skip installation on an existing workstation. Sign in through the original vendor client. Some harnesses require manual setup.
+4. Type a model folder or use Choose. Suggest prefers the largest non-system NVMe partition, then SSD. Save on this PC creates the folder if needed and remembers it for this machine. A workspace profile may override the path. Download verifies size and SHA-256 and preserves differing files.
+5. Start the local profile. Workspace initially uses port 8080. The separate Basalt server uses local port 8081 by default. Check the address displayed in the summary before configuring the IDE. For llama.cpp, use a suitable llama-server.exe on PATH or in Portable\llama.cpp. Workspace shows the resolved server path and skips WinGet if the server is available. Compare the IQ3_S base and IQ3_S + LoRA profiles with the same harness. Stop the first server before starting the second. Check API compares the model ID on /v1/models. Test a real request and a tool call in the IDE separately.
+6. Save the JSON profile privately. It contains machine paths and a device UUID. Give local Codex a separate CODEX_HOME without ChatGPT credentials.
+
+On compatible hardware, Workspace suggests Basalt with Inkling NVFP4-MX8 (DSpark) or Qwen4 NVFP4 (DFlash 2). For Strata start with Inkling ISTA-DASLab IQ3_S without a draft. The default 16K context covers both input and output. Select up to 128K or enter a custom value. Restart the model after changes and update the IDE profile. The client can use less than the server limit. For a persistent Basalt server apply the updated plan and re-export the client instructions.
+
+## Model downloads
+
+**For a profile**, use Download in Workspace. The app verifies the full set. If Inkling IQ3_S is already present, switching to IQ3_S + LoRA for Codex requires only the 26.75 MB adapter. Use the same context and response budget for both runs. In the [RTX 5070 trials](LOCAL_AI_COMPARISON_RU.md), both profiles completed the harder tasks with a 16K context and a 2,048-token response budget. Neither produced visible output within 768 tokens.
+
+**For one file**, open **Local AI → Models → Catalog**.
+
+1. Choose a folder outside Dev Manager on a local non-system drive. Save on this PC remembers the folder.
+2. Select a file. Leave the repository field empty and use Check Source for upstream versions. To browse a public Hugging Face repository, enter its URL or `owner/repository`. Reset restores the built-in list.
+3. Use **Download / Verify**. An on-disk label means the file exists. Verify its SHA-256 before use. Review the publisher, revision, path, size and digest before downloading. Keep at least 1 GiB free beyond the remaining download.
+4. Download each shard separately. The catalog accepts GGUF and Basalt files with SHA-256 and specific DFlash 2 and SQ-10 sources. New or third-party files go under `HuggingFace/owner/repository/revision` for manual integration. The active profile stays unchanged.
+
+### Recovery
+
+- Repeat the same download in the same folder. The downloader resumes from `<name>.<SHA-256>.part` and assigns the final name after size and hash verification. Leave the partial file in place.
+- A failed digest check marks the downloaded copy as `.invalid`. Retry the download. If an existing final file differs, choose another folder to preserve the original.
+- For network failures, check connectivity and VPN access. Alternatively, download the pinned revision from the publisher, use the exact catalog path and verify it in the app.
+
+### Other packages
+
+Use Strata SQ-10 10.47 GB for a local file or SQ-10 Local AI for an engine-managed installation. DFlash 2 is an optional draft model without Codex specialization. Magnitude and Strata Qwen4 packages require matching to the installed runtime. Closing Dev Manager stops temporary llama.cpp and Basalt processes. Stop Strata explicitly. The persistent Basalt server has separate controls.
 
 ## Starting
 

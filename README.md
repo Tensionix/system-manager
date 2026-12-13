@@ -10,13 +10,12 @@
 
 **Version 2.5.0** · 2026-12-13 · 63.8 MB
 
-- [Direct download](https://dl.audion.dev/system-manager/2.5.0/Audion_Dev_Manager_v2.5.0.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/system-manager/2.5.0/Audion_Dev_Manager_v2.5.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/system-manager) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/system-manager/releases/tag/v2.5.0)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 2473b51793758f374422781499fa8b23b31d842dba6887154c01362a394c93ac`
+`SHA-256: 336106f4d58f150a406b4b9c850f60da1466088e57123732c8eaf806a2ece0a2`
 
 ---
 
@@ -27,6 +26,17 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
 [English README](Docs/README_EN.md) · [User Guide](Docs/USER_GUIDE_EN.md) | [Русский README](Docs/README_RU.md) · [Руководство](Docs/USER_GUIDE_RU.md)
 
 Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
+
+## Single-PC workspace
+
+Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
+
+
+## Model downloads
+
+Use **Scenarios → Workspace** for a complete profile or **Local AI → Models → Catalog** for individual files and public Hugging Face repositories. Select a non-system drive outside Dev Manager. Repeat the same download in the same folder to resume.
+
+Basalt has native Inkling and Qwen4 packages. Strata and llama.cpp can share the Inkling IQ3_S base. Compare the llama.cpp profiles with and without a single LoRA. [Download and recovery](Docs/USER_GUIDE_EN.md#model-downloads) · [RTX 5070 results in Russian](Docs/LOCAL_AI_COMPARISON_RU.md)
 
 ## Why
 
@@ -44,10 +54,10 @@ A package manager installs a program but does not set it up. An installer wizard
 
 **Local AI** sets up Strata, Basalt, Lemonade, OpenVINO GenAI and llama.cpp and helps choose a data volume and configure clients. **WSL & VM** covers distribution setup, TAR/VHDX import and export, and virtual machine modes.
 
-Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Downloads go to `Download` and portable builds to `Portable`.
+Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Installers go to `Download` and portable builds to `Portable`. Transfer model files separately and select the device and folder again on the destination PC.
 
 ## Starting
 
 `Start.exe`. The details are in the [user guide](Docs/USER_GUIDE_EN.md).
 
-Use the agent skill or [the scenario guide in Russian](Docs/SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
+Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](Docs/SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.

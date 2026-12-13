@@ -1,7 +1,7 @@
 {
   "schema": "audion.build_licenses.pack_manifest.v1",
-  "generated_utc": "2026-12-04T03:34:45Z",
-  "run_id": "20261204T033444Z_audion-dev-manager_dc658632",
+  "generated_utc": "2026-12-13T04:15:59Z",
+  "run_id": "20261213T041559Z_audion-dev-manager_dd80c160",
   "project_id": "audion-dev-manager",
   "project_name": "Audion Dev Manager",
   "scan_root": ".",
@@ -9,28 +9,28 @@
   "files": [
     {
       "name": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "e460b2e63b462ec478eda0ae3e63964447416df713e690f6445f866ba04b765c",
-      "size": 312949
+      "sha256": "329b6ce328977c415a4d21078dff514a52b299c2d1f0a3b67ce542b5f0c356be",
+      "size": 318011
     },
     {
       "name": "SOURCE_CODE_AVAILABILITY.txt",
-      "sha256": "6cc4ca1c6265e139ae00aa51d13d4c5c1b642c1737a01c76ca1139a60019f1cf",
+      "sha256": "b1943e0d0c9a84fb19be320147458c8b70fcdeca9ec345b9a63e7767a6132193",
       "size": 4051
     },
     {
       "name": "COMPONENTS.json",
-      "sha256": "33e2de18beb9d753964593b3b77909217cf5a66ca4c7463997c581583b88888e",
+      "sha256": "dbb1bf753b15d22105bcabfa5dbd12907edc529c760cc4adb7941def9b4a2556",
       "size": 40991
     },
     {
       "name": "_records.json",
-      "sha256": "ad459c9665b04d76556c1e5f5c11abcbe371176b92a1154d3361d49945a82a6e",
+      "sha256": "6a311b75e23d9feeba6e24b1a426ec54c426d8c42b52a982110a036383df1716",
       "size": 10788
     },
     {
       "name": "LICENSE_SCAN_REPORT.md",
-      "sha256": "e8bfc3a9bc8af5e63a49f4cedfafc2e142323cc6cb14e823d91634773e0e5e6f",
-      "size": 2316
+      "sha256": "9394f445084cd7cc34a98f21f1a0c7d4c690d9918d756724da7660d78f0df28a",
+      "size": 2404
     }
   ]
 }

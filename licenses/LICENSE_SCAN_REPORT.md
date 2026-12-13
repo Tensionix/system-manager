@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Dev Manager** (`audion-dev-manager`)
-- Run: `20261204T033444Z_audion-dev-manager_dc658632`
+- Run: `20261213T041559Z_audion-dev-manager_dd80c160`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
@@ -17,7 +17,7 @@ No issues detected.
 
 | Component | Change | Old | New |
 |---|---|---:|---:|
-| Audion launcher | `UNCHANGED` | bundled | bundled |
+| Audion launcher | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.3 | 12.1.3 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
 | Avalonia.Desktop | `UNCHANGED` | 12.1.3 | 12.1.3 |
@@ -37,8 +37,8 @@ No issues detected.
 | JetBrains Mono | `UNCHANGED` | 2.211 | 2.211 |
 | Lucide | `UNCHANGED` | 1.48.0 | 1.48.0 |
 | MicroCom.Runtime | `UNCHANGED` | 0.11.6 | 0.11.6 |
-| Microsoft.AspNetCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
+| Microsoft.AspNetCore.App.Runtime.win-x64 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 10.0.15 | 10.0.16 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `LICENSE_CHANGED_TO_APPROVED_PROFILE` | 10.0.15 | 10.0.16 |
 | Simple Icons | `UNCHANGED` | 16.32.0 | 16.32.0 |
 | SkiaSharp | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | SkiaSharp.NativeAssets.Win32 | `UNCHANGED` | 3.119.4 | 3.119.4 |

@@ -4,6 +4,17 @@
 
 Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
 
+## Single-PC workspace
+
+Open **Scenarios → Workspace**. Choose a device, one IDE, cloud clients and a lead agent. With local inference disabled the plan skips the engine and weights. No cloud agents are required. Tasks are handed off manually.
+
+
+## Model downloads
+
+Use **Scenarios → Workspace** for a complete profile or **Local AI → Models → Catalog** for individual files and public Hugging Face repositories. Select a non-system drive outside Dev Manager. Repeat the same download in the same folder to resume.
+
+Basalt has native Inkling and Qwen4 packages. Strata and llama.cpp can share the Inkling IQ3_S base. Compare the llama.cpp profiles with and without a single LoRA. [Download and recovery](USER_GUIDE_EN.md#model-downloads) · [RTX 5070 results in Russian](LOCAL_AI_COMPARISON_RU.md)
+
 ## Why
 
 A package manager installs a program but does not set it up. An installer wizard offers options nobody remembers half a year later. And the settings after the install are put together again on every machine. The program takes all of that on itself.
@@ -20,10 +31,10 @@ A package manager installs a program but does not set it up. An installer wizard
 
 **Local AI** sets up Strata, Basalt, Lemonade, OpenVINO GenAI and llama.cpp and helps choose a data volume and configure clients. **WSL & VM** covers distribution setup, TAR/VHDX import and export, and virtual machine modes.
 
-Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Downloads go to `Download` and portable builds to `Portable`.
+Windows asks for administrator rights for machine-wide installation and actions such as configuring the Basalt firewall rule. Installers go to `Download` and portable builds to `Portable`. Transfer model files separately and select the device and folder again on the destination PC.
 
 ## Starting
 
 `Start.exe`. The details are in the [user guide](USER_GUIDE_EN.md).
 
-Use [the agent skill](../SKILL.md) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
+Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.
