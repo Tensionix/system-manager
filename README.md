@@ -10,13 +10,13 @@
 
 **Version 2.17.1** · 2026-12-13 · 64.5 MB
 
-- [Direct download](https://dl.audion.dev/system-manager/2.17.1/Audion_Dev_Manager_v2.17.1_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/system-manager/2.17.1/Audion_Dev_Manager_v2.17.1.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/system-manager) — every version and how to install
 - [GitHub release](https://github.com/Tensionix/system-manager/releases/tag/v2.17.1)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 2d5ed3a6b8ad216d6bac793949128b79346e87b138660c0207a523724860b161`
+`SHA-256: ade3fe10ec289059c4e823c252224d65b5ce6c8e9e7a299126b277aa2656bfcc`
 
 ---
 
