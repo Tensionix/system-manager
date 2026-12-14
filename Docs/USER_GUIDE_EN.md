@@ -4,6 +4,7 @@
 
 - [Scenarios → Portable kit](#scenarios--portable-kit)
 - [First launch](#first-launch)
+- [Python and uninstalling software](#python-and-uninstalling-software)
 - [Local AI → Servers](#local-ai--servers)
 - [Local chat, IDE API and Codex MCP](#local-chat-ide-api-and-codex-mcp)
 - [Single-PC workspace](#single-pc-workspace)
@@ -44,9 +45,7 @@ The sidebar can collapse to icons. Python 3.12 is the initial primary interprete
 The primary Python control selects the version for PATH and `py`. System PowerShell uses the LTS MSI channel, with
 its PATH state and installer option visible on the PowerShell page.
 
-In AI agents, Memory & Sessions exports selected data to ZIP.
-Import accepts ZIP archives and folders with a verified format 1–3 manifest. Markdown memory indexes can merge links to
-local notes. Review the plan before importing and keep the import journal for rollback.
+In AI agents, use Memory & Sessions to back up conversations and notes, check them before reinstalling Windows and restore selected chats. Open ZIP, password-protected AIBAK or a folder with a version 1–3 manifest.
 
 Choose a data-drive folder in WSL & VM. Its `VHDX` folder holds installed distributions, `Backup` holds TAR and VHDX images,
 and `Config` holds WSL settings. Recover from folder previews disks that can be registered in place. If WSL holds a VHDX
@@ -62,12 +61,32 @@ llama.cpp offer basic setup and links to lightweight models.
 
 In **Scenarios**, run selected installers in order or set up Basalt and write a Markdown handoff for an agent on a client computer. [Scenario guide (Russian)](SCENARIOS_RU.md) · [Subscriptions and API options (Russian)](LLM_PROVIDERS_RU.md). The archive includes the agent instructions in `SKILL.md` at its root.
 
+## Python and uninstalling software
+
+In **Environment → Python → For the system**, check **First in PATH** and **py launcher**. **Dev Manager setting** is the saved preference. If 3.14 comes first, select the installed **3.12 → Make primary** in the top card and approve UAC. This puts its directory and Scripts first in machine PATH and sets `PY_PYTHON` for the current user. In a new console check `where.exe python`, `python --version` and `py -0p`. Use `py -3.13` and `py -3.14` to run the other versions.
+
+Choose the installer version in **State**. With 3.12 as primary, installing 3.13 or 3.14 through the manager leaves them out of PATH. The right button offers installation or an update. If the latest version is unknown, it checks first.
+
+**Remove…** on the left of the bottom action group displays the scope. Portable builds go to the Recycle Bin with their folder. IDEs use Windows uninstallers or the managed Herdr folder. AI CLI opens the agent removal page.
+
+- **Uninstall Python 3.12…** uses WinGet for the selected version only. Select a new primary if necessary. Back up chats first because transfers require Python 3.12.
+- **Python Nuke** covers detected versions, machine and user PATH entries, Python variables, caches, settings and supported Store packages for the current user. Review **Audit** and **Dry run**. Skipping WinGet still removes folders and edits the environment. Entries may remain in Windows Installed apps.
+- **Remove all…** displays a fresh list. Recycle sends items to the Recycle Bin. Protected entries are skipped. Back up projects and close Python. Type `NUKE` and approve UAC. The user and plan must match. Package removal and registry changes cannot be undone. Repeat the audit after an error as some steps may already have completed.
+
 ## Local AI → Servers
 
 1. Select Basalt, llama.cpp or Strata Terminal, a model and a device. Choose the parent model directory on a data drive, such as `D:\AI\Models`. It contains the `Basalt` and `llama.cpp` folders.
 2. The panel defaults to a 16K context and port 8081. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the chat opens when the server is ready. Click **Web** to reopen it.
-3. llama.cpp uses Llama Chat. For Basalt and Strata, Dev Manager opens its own chat on a temporary local port. Basalt has a separate dashboard button. For an IDE on the same PC, copy **API** and **Model ID**. With port 8081, the API address is `http://127.0.0.1:8081/v1`. The chat address may differ.
+3. **Web** opens Dev Manager chat on a temporary local port for all three engines. **Llama Chat** and **Basalt Dashboard** open the respective native interfaces. For an IDE on the same PC, copy **API** and **Model ID**. With port 8081, the API address is `http://127.0.0.1:8081/v1`. The chat address may differ.
 4. Closing the browser tab leaves the server running. Click **Stop** before switching models, context or port. Closing Dev Manager normally ends the panel session. Manage the persistent server separately under **Scenarios → Basalt Server**.
+
+### Generation in Web chat
+
+Open **Generation** in the local launch card. The output limit includes reasoning and the final reply. A 64K window defaults to 16K output. Other defaults use at most half the window, capped at 16K. You can select up to 64K if there is room for input. For text conversations with a compatible tokenizer, Dev Manager checks the history and output limit before generation. The engine handles image tokens.
+
+Expand **Generation** in the chat to change the next request without restarting. Auto leaves the reasoning budget to the engine. Uncapped removes the separate reasoning cap while retaining the total output limit. Manual accepts a positive token count below that limit. Available options depend on the engine and model. Gemma supports thinking on or off. Gemma Vision on llama.cpp runs with thinking off. Strata receives the output limit without extra parameters.
+
+In JSON mode, ask for a single object. The chat shows available token counts and elapsed time. When the engine omits decode speed, the displayed average covers the entire request. Check the reply status for a budget overrun or interruption. Incomplete turns and invalid JSON are excluded from history and the prompt is restored for editing. These options only affect Dev Manager Web chat. IDE, CLI and MCP clients keep their own settings.
 
 ## Local chat, IDE API and Codex MCP
 
@@ -238,7 +257,24 @@ What goes in is ticked in a window of its own: on top **Author's settings** and 
 
 ## AI agents
 
-For chat transfers, open **Memory & Sessions**. To install OpenCode, use **Scenarios → Install → OpenCode**.
+To install OpenCode, use **Scenarios → Install → OpenCode**.
+
+**Chat and memory transfers** require Python 3.12. Use a system or portable installation from Environment.
+
+1. In **Memory & Sessions → Back up**, choose a folder on another disk, a network share or a locally synced folder. Detect local AI data. All detected chats including archived conversations, memory, instructions and skills are selected initially. For individual conversations use **Chats only**, clear the selection and tick the desired chats. Filtering alone does not change the selection.
+2. **Memory only** selects Markdown notes and instructions from local profiles. Sessions, databases and standard generated Codex summaries are excluded. External note libraries are not included automatically. Expand the profile data section to select additional components.
+3. **Save** shows the scope and destination. Plain ZIP is unencrypted. For AIBAK select **Protect with password** and enter at least 12 characters twice. Keep the password separately. It cannot be recovered. The app verifies archive integrity and separately reports whether it could read the conversations. If a record is truncated, the backup retains the original file. **Read** shows the text up to the damaged record. Confirm cloud upload separately with the provider.
+4. Before reinstalling, open **Restore**, select the folder and backup, then choose **Verify backup**. Enter the password first for AIBAK. The viewer creates a temporary unencrypted ZIP and deletes it when you close the reading window. **Read** opens searchable conversation text offline without contacting a model. Review warnings. File verification does not guarantee visibility in the client.
+5. On the new machine select the folder again. Close affected clients. Backups with chats default to **Chats only**. To restore one conversation, choose **Clear all** and tick the desired chat. During restore this button also clears profile data selections. If paths changed, select a project in the filter and choose **Remap project**. Copy project sources separately. Review the plan. New local chats are preserved and conflicts skipped. To replace a chat, select just that chat and explicitly allow replacement. Replacing notes or other profile data requires separate permission. Check the conversation title and category list before confirming. Divergent branches are not joined automatically.
+6. **Check in client** checks selected local IDs without importing again. Codex checks the active or archived list and reads at least one turn. Grok checks export. Claude Code checks file presence. Open the client to confirm the chat. Cloud ChatGPT chats and standalone Claude Desktop metadata cannot be restored natively.
+7. To roll back, select the local import journal. Subsequent changes to files block ordinary rollback. Journals and recovery files are stored locally outside AIBAK. Protect them like the original profile. Only import settings, skills and automations from trusted sources.
+
+**AI agents → Uninstall**. To switch accounts, try signing out first.
+
+1. Select **Check**, then **Plan**. Codex Nuke and Claude Nuke remove the selected desktop MSIX package and verified local data for the current Windows user. The shared CLI profile stays. Cloud conversations, device identifiers and other Windows accounts remain unchanged.
+2. **Back up** opens the transfer page with the agent selected. Choose a destination outside the removal plan and verify the backup as described above. Claude Desktop metadata cannot restore sign-in, Cowork files or all chat history. Return to **Uninstall** and close the client.
+3. Choose the CLI installation. PATH identifies the active copy. Signed native installations in catalog locations are supported. Bundled, npm and unrecognized copies are diagnostic only. **Uninstall CLI** keeps the profile. Only Claude Code offers **Also remove the Claude Code profile**. This removes local chats, settings, sign-in, skills and memory. External storage is preserved.
+4. Review the paths. For desktop removal or full Claude Code cleanup, state your backup decision and type the name displayed in the prompt. Review any changed plan again. After Windows uninstalls the package, Dev Manager recycles verified leftovers. Check the report for remaining commands, especially if multiple copies were installed. Keep the Recycle Bin intact until you have verified your data.
 
 The agents of the console: **Claude Code**, **Codex**, **Grok Build** and, last, **Antigravity CLI** (`agy`, Google's agent that succeeded Gemini CLI). The section has no modes: the agents live in the user profile and install with no administrator rights.
 
