@@ -1,6 +1,6 @@
 {
   "schema": "audion.build_licenses.components.v1",
-  "generated_utc": "2026-12-16T00:04:10Z",
+  "generated_utc": "2026-12-16T00:18:51Z",
   "project_id": "audion-dev-manager",
   "project_name": "Audion Dev Manager",
   "scan_root": ".",

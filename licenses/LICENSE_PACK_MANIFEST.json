@@ -1,7 +1,7 @@
 {
   "schema": "audion.build_licenses.pack_manifest.v1",
-  "generated_utc": "2026-12-16T00:04:10Z",
-  "run_id": "20261216T000410Z_audion-dev-manager_6c68cf13",
+  "generated_utc": "2026-12-16T00:18:51Z",
+  "run_id": "20261216T001850Z_audion-dev-manager_edfe1909",
   "project_id": "audion-dev-manager",
   "project_name": "Audion Dev Manager",
   "scan_root": ".",
@@ -19,7 +19,7 @@
     },
     {
       "name": "COMPONENTS.json",
-      "sha256": "72862da3321242fac635f48dad3a67e76eb1b36e94fc20b070bf3fb5d13f4567",
+      "sha256": "c091bf065f409b99c002e062947709e7c7af01363158440702ff7302cf9df355",
       "size": 40991
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "LICENSE_SCAN_REPORT.md",
-      "sha256": "160c301c2dcfe49fcb0ed75102908718348b1ee5c6179d91fe43bc1d2ef96565",
+      "sha256": "23db76a8c418f7171fe14f8a2b82534b53e6de49dc57da8ccbef710776ef1337",
       "size": 2316
     }
   ]
