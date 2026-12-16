@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Dev Manager** (`audion-dev-manager`)
-- Run: `20261214T020221Z_audion-dev-manager_f721c07d`
+- Run: `20261216T000410Z_audion-dev-manager_6c68cf13`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
@@ -17,7 +17,7 @@ No issues detected.
 
 | Component | Change | Old | New |
 |---|---|---:|---:|
-| Audion launcher | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | bundled | bundled |
+| Audion launcher | `UNCHANGED` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.3 | 12.1.3 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
 | Avalonia.Desktop | `UNCHANGED` | 12.1.3 | 12.1.3 |

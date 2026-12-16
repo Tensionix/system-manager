@@ -2,6 +2,8 @@
 
 **Contents**
 
+- [First local agent session](#first-local-agent-session)
+- [Connect Office OCR AI](#connect-office-ocr-ai)
 - [Scenarios → Portable kit](#scenarios--portable-kit)
 - [First launch](#first-launch)
 - [Python and uninstalling software](#python-and-uninstalling-software)
@@ -23,14 +25,27 @@
 - [Keys](#keys)
 - [Network and privacy](#network-and-privacy)
 
+## First local agent session
+
+[Setup for a new computer and Codex](LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
+
+1. In a portable AI directory read **START.md**, run **Verify.cmd**, then **Dev Manager.cmd**. For a fresh install open Start.exe and choose what to download.
+2. In **Scenarios → Local agent** choose your GPU and Models folder. Use **RTX 20–40** to select from local files. When enough memory is available, the wizard suggests Strata Qwen4 at 64K. The fallback is llama.cpp Inkling at 16K. Review the download size.
+3. Select Web or BB · Pi. Close BB before profile setup. **Prepare → Servers → Start**. Qwen4 Vision requires the BF16 projector and q4_lite component. Open Web or **BB Local.cmd**. Recreate the profile on the destination computer after moving it.
+4. Try ScriptGuard Auto in Web for Basalt Qwen4. Disable the CJK ban when the original characters matter. Review suggested corrections before applying them.
+
+## Connect Office OCR AI
+
+In **Local AI → Servers** select an image-capable model, enable Vision, note the port and start the server. In Audion Office OCR AI 2.1 or later open **OCR Check → Dev Manager** to check the model name on that port. Run a sample page via **Local OCR → Dev Manager**. Keep the server running for the batch. The connection uses `127.0.0.1`, normally on port 8081. No IDE or MCP registration is required. Disable paid APIs when comparing against Tesseract locally.
+
 ## Scenarios → Portable kit
 
 To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
 
 1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
-2. For llama.cpp you can include Vision projectors and Gemma MTP. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
+2. Vision includes projectors for llama.cpp and Strata Qwen4. Gemma MTP is available with llama.cpp. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
 3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
-4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata with Qwen4.
+4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. An optional **Qwen4.cmd** is available for Strata Qwen4.
 
 Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
 
@@ -76,7 +91,7 @@ Choose the installer version in **State**. With 3.12 as primary, installing 3.13
 ## Local AI → Servers
 
 1. Select Basalt, llama.cpp or Strata Terminal, a model and a device. Choose the parent model directory on a data drive, such as `D:\AI\Models`. It contains the `Basalt` and `llama.cpp` folders.
-2. The panel defaults to a 16K context and port 8081. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the chat opens when the server is ready. Click **Web** to reopen it.
+2. Check the context and port 8081. The base window is 16K. A selected profile may use more. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the chat opens when the server is ready. Click **Web** to reopen it.
 3. **Web** opens Dev Manager chat on a temporary local port for all three engines. **Llama Chat** and **Basalt Dashboard** open the respective native interfaces. For an IDE on the same PC, copy **API** and **Model ID**. With port 8081, the API address is `http://127.0.0.1:8081/v1`. The chat address may differ.
 4. Closing the browser tab leaves the server running. Click **Stop** before switching models, context or port. Closing Dev Manager normally ends the panel session. Manage the persistent server separately under **Scenarios → Basalt Server**.
 
@@ -138,7 +153,7 @@ To compare compact Strata weights, try ISTA-DASLab IQ3_S with and without DFlash
 
 ### Other packages
 
-For Inkling-2-Mini-SQ-10.strata choose Strata · SQ-10 · 10.47 GB. It runs one local file without DFlash. Strata may add tokenizer files on first launch. Choose Strata · SQ-10 · Local AI for an engine-managed installation. DFlash 2 is an optional draft model without Codex specialization. In Workspace, check that Magnitude and Strata Qwen4 packages match the installed runtime. The portable kit includes **Qwen4.cmd** for Strata with Qwen4. Closing Dev Manager stops temporary llama.cpp and Basalt processes. Stop Strata explicitly. The persistent Basalt server has separate controls.
+For Inkling-2-Mini-SQ-10.strata choose Strata · SQ-10 · 10.47 GB. It runs one local file without DFlash. Strata may add tokenizer files on first launch. Choose Strata · SQ-10 · Local AI for an engine-managed installation. DFlash 2 is an optional draft model without Codex specialization. Check Magnitude against the installed runtime. Strata Qwen4 can start from the Servers panel. The portable kit includes **Qwen4.cmd** for Strata with Qwen4. Closing Dev Manager stops temporary llama.cpp and Basalt processes. Stop Strata explicitly. The persistent Basalt server has separate controls.
 
 ## Starting
 

@@ -10,13 +10,12 @@
 
 **Version 2.23.0** · 2026-12-16 · 65.8 MB
 
-- [Direct download](https://dl.audion.dev/system-manager/2.23.0/Audion_Dev_Manager_v2.23.0.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/system-manager/2.23.0/Audion_Dev_Manager_v2.23.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/system-manager) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/system-manager/releases/tag/v2.23.0)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 00e1e915fc8848483176a02f2a3c9932468d4e2bff61f3dead0db72b4f94ea88`
+`SHA-256: 7cf867e8809f126c1abe77135feb03b77a5b7e91b53d869a7bdf8912fe2fbcf9`
 
 ---
 
@@ -26,16 +25,34 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
 
 [English README](Docs/README_EN.md) · [User Guide](Docs/USER_GUIDE_EN.md) | [Русский README](Docs/README_RU.md) · [Руководство](Docs/USER_GUIDE_RU.md)
 
+**Contents**
+
+- [First local agent session](#first-local-agent-session)
+- [Scenarios → Portable kit](#scenarios--portable-kit)
+- [Starting](#starting)
+- [Single-PC workspace](#single-pc-workspace)
+- [Model downloads](#model-downloads)
+- [Why](#why)
+
 Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
+
+## First local agent session
+
+[Setup for a new computer and Codex](Docs/LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
+
+1. In a portable AI directory read **START.md**, run **Verify.cmd**, then **Dev Manager.cmd**. For a fresh install open Start.exe and choose what to download.
+2. In **Scenarios → Local agent** choose your GPU and Models folder. Use **RTX 20–40** to select from local files. When enough memory is available, the wizard suggests Strata Qwen4 at 64K. The fallback is llama.cpp Inkling at 16K. Review the download size.
+3. Select Web or BB · Pi. Close BB before profile setup. **Prepare → Servers → Start**. Qwen4 Vision requires the BF16 projector and q4_lite component. Open Web or **BB Local.cmd**. Recreate the profile on the destination computer after moving it.
+4. Try ScriptGuard Auto in Web for Basalt Qwen4. Disable the CJK ban when the original characters matter. Review suggested corrections before applying them.
 
 ## Scenarios → Portable kit
 
 To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
 
 1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
-2. For llama.cpp you can include Vision projectors and Gemma MTP. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
+2. Vision includes projectors for llama.cpp and Strata Qwen4. Gemma MTP is available with llama.cpp. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
 3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
-4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. Use **Qwen4.cmd** for Strata with Qwen4.
+4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. An optional **Qwen4.cmd** is available for Strata Qwen4.
 
 Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
 
