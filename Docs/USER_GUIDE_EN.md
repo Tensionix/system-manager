@@ -3,6 +3,7 @@
 **Contents**
 
 - [First local agent session](#first-local-agent-session)
+- [Update and remove Local AI components](#update-and-remove-local-ai-components)
 - [Connect Office OCR AI](#connect-office-ocr-ai)
 - [Scenarios → Portable kit](#scenarios--portable-kit)
 - [First launch](#first-launch)
@@ -33,6 +34,16 @@
 2. In **Scenarios → Local agent** choose your GPU and Models folder. Use **RTX 20–40** to select from local files. When enough memory is available, the wizard suggests Strata Qwen4 at 64K. The fallback is llama.cpp Inkling at 16K. Review the download size.
 3. Select Web or BB · Pi. Close BB before profile setup. **Prepare → Servers → Start**. Qwen4 Vision requires the BF16 projector and q4_lite component. Open Web or **BB Local.cmd**. Recreate the profile on the destination computer after moving it.
 4. Try ScriptGuard Auto in Web for Basalt Qwen4. Disable the CJK ban when the original characters matter. Review suggested corrections before applying them.
+
+## Update and remove Local AI components
+
+1. Choose the active folder under **Local AI → Models**. Open **Installed** and click **Check versions**. Check the path and build. Use the IDE or Engines product page to update or uninstall a Windows application.
+2. Click **Start experiment** before trying a new component. Revisit the same folder after installation. A plus marks new portable components and weights. Ending tracking only clears the marks. An upgrade of an existing component does not add a mark.
+3. Stop the server before replacement. **Update** checks the available release. Basalt requires Python 3.12. If preparation fails, the manager restores the previous directory. Strata Terminal and its model components have separate build numbers.
+4. **Check revision** compares the SHA-256 of the same file in its original repository. Review the download size before saving changed weights alongside the original. The existing profile stays active. The new revision does not switch projectors, adapters or other model parts. Check compatibility before use.
+5. Choose **Recycle**, then review the path, file count and size. Changed content invalidates the plan. Removing an engine leaves weights in place. Untracked files, protected dependencies and portable kit contents are excluded. Use Scenarios to plan a different kit.
+
+Start with upstream Strata or llama.cpp on RTX 20–40. With 12 GB VRAM and 64 GB RAM, try Qwen3.8 Flash-Next IQ2_XS at 16K first. Monitor available memory with your usual apps open. If SSD paging persists, free memory or select a smaller variant. See [Strata requirements](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md).
 
 ## Connect Office OCR AI
 
