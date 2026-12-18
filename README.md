@@ -5,17 +5,18 @@
   <a href="https://audion.dev/downloads/system-manager"><img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0b6db8?style=flat-square&logo=windows&logoColor=white"></a>
   <a href="https://github.com/Tensionix/system-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Tensionix/system-manager?style=flat-square&label=release&color=2a7488"></a>
   <a href="https://github.com/Tensionix/system-manager/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Tensionix/system-manager/total?style=flat-square&label=downloads&color=5fd08a"></a>
-  <a href="https://github.com/Tensionix/system-manager/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/system-manager?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
+  <a href="https://github.com/Tensionix/system-manager/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/system-manager?style=flat-square&color=5fd08a&cacheSeconds=3600"></a>
 </p>
 
-**Version 2.23.0** · 2026-12-16 · 65.8 MB
+**Version 2.24.0** · 2026-12-18 · 65.9 MB
 
-- [Direct download](https://audion.dev/get/system-manager/2.23.0/Audion_Dev_Manager_v2.23.0_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/system-manager/2.24.0/Audion_Dev_Manager_v2.24.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/system-manager) — every version and how to install
+- [GitHub release](https://github.com/Tensionix/system-manager/releases/tag/v2.24.0)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 6c17b309c25453508f76f4d690dca8fb4d9840bbb5a1ec0d7cce58754936aef5`
+`SHA-256: 73755f65099f4dace06b52742fd609e9c45bda186ab1345965e8bd485769e686`
 
 ---
 
