@@ -2,6 +2,7 @@
 
 **Contents**
 
+- [Application and model locations](#application-and-model-locations)
 - [1. Start here](#1-start-here)
 - [2. Choose a model by available memory](#2-choose-a-model-by-available-memory)
 - [3. First chat and Vision check](#3-first-chat-and-vision-check)
@@ -9,13 +10,47 @@
 - [5. Reproducible Codex session](#5-reproducible-codex-session)
 - [6. Review RU/EN output](#6-review-ruen-output)
 
+## Application and model locations
+
+Keep one application folder for daily use. The model directory can live elsewhere. Replace the example drive letter with your data drive.
+
+| Item | Example | Purpose |
+|---|---|---|
+| Dev Manager | `S:\TOOLS\Audion Dev Manager\Start.exe` | Starts the application. This folder contains App, Portable and settings. |
+| Models | `S:\AI\Models` | Select this parent directory. Keep weights, Vision projectors, adapters and engine subdirectories together. |
+| Strata components | `S:\AI\Strata-components` | Optional CUDA components already stored on the data drive. |
+| Clients | `S:\AI\Models\Clients` | Pi profiles and launchers for local IDEs. Web works without them. |
+
+1. Extract the full build once to a permanent directory or open the existing copy. Install a GPU driver on a new PC. The packaged application runs without an SDK.
+2. In **Local AI → Servers → Model folder**, choose `S:\AI\Models` and click **Save on this PC**. Use a directory on a fixed local non-system volume outside the application. Avoid links, network paths, drive roots, individual GGUF files and the Basalt subfolder.
+3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Start with Web. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
+4. Return to **Servers**, start the model and open **Web**. For BB, prepare **BB · Pi** separately and use **BB Local**. A regular BB shortcut may use a different environment. Stop the server before switching models.
+
+**After reinstalling Windows**, keep the existing application and data directories. Select the directory again if the path or computer name changed. A saved path for this host takes priority. Check the driver, engine dependencies and Python 3.12 for Basalt. A Python environment may refer to a previous system installation. Recreate IDE profiles and MCP registration as needed. Reuse verified weights when repairing the engine.
+
+**To transfer one folder**, optionally build a portable kit. It contains a separate application with selected engines and weights. In a finished kit, run `Verify.cmd` followed by `Dev Manager.cmd`. A normal data directory may have neither file.
+
+### What BB Local does
+
+Web chat only requires the model server. For project work BB runs Pi, which sends requests to the model through the local API. **BB Local** starts your installed BB with Pi. The command file sets the path to Pi for that process and selects a profile under `Clients` in the model directory. Keep a single installation of BB.
+
+On a new Windows system, check the GPU driver, network access and WinGet for system dependencies. A folder named AI is optional. Saving a path such as `D:\Data\Weights` creates the directory. The plan can include the engine, Node.js LTS, Git, Pi and BB. Preparation retrieves missing files, creates a profile and `BB Local.cmd`, opens BB and enables Pi, Memory and the third-party Memory Explorer. The plugin has your user privileges. Preparation disables AI thread titles, commit messages and voice across BB. Review these changes first. Create a Windows shortcut separately if desired.
+
+After a BB update, quit BB fully and test a short prompt and an image. If Web still works, keep the weights and check the Pi path, profile, port and BB plugins. A change to the BB CLI can require a Dev Manager update. Rebuilding a profile will not recover chat history.
+
+The 2.27.0 wizard offers standalone OpenCode and Orca with OpenCode. It does not configure BB with OpenCode.
+
+**RTX with 12 GB or more.** In Scenarios → Local agent, choose a GPU, a local Models directory and Web. Review the recommendation and download size. On a 12 GB Blackwell SM 12.0 card start with Basalt STQ 2.00. For other 12 GB RTX cards try Strata IQ2_XS with the Q8_0 Vision projector on CPU. Keep 32K context, Vision enabled and DFlash 2 off on 12 GB. Select Prepare, then Local AI → Servers → Start. If allocation fails, stop other workloads or switch to Strata. Larger cards have additional choices. A saved profile takes precedence.
+
+Run **Benchmark** on the active server and save the report. Quick warms up once and scores three synthetic text documents, including missing and extra IDs, first token latency, speed and sampled GPU memory. Run Extended with Vision enabled for the built-in image check. Export the session with XLSX before closing. Save the Glimmer launch profile separately for reuse on this machine. In Web, 32K with an 8K output allowance leaves up to 24K for the entire input, including history, tools and images. For short tasks try 1–2K output first and check for truncation.
+
 Start with one model on one computer. Choose Web for a quick chat or BB with Pi for project work. This route needs neither a cloud model account nor MCP registration. Replace E:\AI throughout with the actual location.
 
 ## 1. Start here
 
 **Existing kit.** Copy the entire AI directory to a local data drive. E:\AI should contain Verify.cmd, Dev Manager.cmd, KIT.sha256, Models and Audion Dev Manager side by side. Strata also needs Strata-components. Run Verify.cmd before updating anything. Wait for **SHA-256 OK**. This may take several minutes. Then run Dev Manager.cmd. Shortcuts from the original PC may contain obsolete paths.
 
-**Application only.** Run Start.exe and open **Scenarios → Local agent**. Choose the Models directory, GPU, one model and a client. Review download size and installations. **Prepare** retrieves missing files and checks weights. To move to another computer, use the portable kit scenario with an empty destination. The kit contains the models and engines selected at build time. Read README.md for its inventory.
+**Application only.** Run Start.exe and open **Scenarios → Local agent**. Choose the Models directory, GPU, one model and a client. Review download size and installations. **Prepare** retrieves missing files and checks weights. To move to another computer, use the portable kit scenario with a destination that does not exist yet. The kit contains the models and engines selected at build time. Read README.md for its inventory.
 
 **Before starting** run `nvidia-smi`. If the card is missing, check the driver. The verified CUDA 13 q4_lite component requires driver 580.65 or later. RTX branding alone does not establish compatibility. Stop other inference servers and release VRAM. A first run on a new PC can require network access, IDE dependencies and auxiliary Strata files.
 
@@ -25,10 +60,13 @@ In **Scenarios → Local agent**, check the RTX and the folder **E:\AI\Models**.
 
 | Profile | RAM total / available | VRAM total / free | Context |
 |---|---|---|---|
+| Glimmer 1.5 | 16 / 10 GiB | 11,500 / 4,096 MiB | 32K |
 | Qwen4 35B A3B, Strata | 60 / 42 GiB | 11,500 / 9,500 MiB | 64K |
 | Inkling 2 Mini, llama.cpp | 24 / 14 GiB | 5,800 / 4,096 MiB | 16K |
 
-If neither fits, review the files and available memory. Try 16K or 8K and a lighter model manually. Reducing context does not shrink the weights. Compatible SM 12.0 GPUs can also run Basalt if included.
+If no profile fits, review the files and available memory. Try 16K or 8K and a lighter model manually. Reducing context does not shrink the weights. Compatible SM 12.0 GPUs can also run Basalt if included.
+
+### Optional Qwen4 files
 
 Strata Qwen4 uses three paths relative to Models. Text needs the first two.
 
@@ -61,6 +99,47 @@ Expect `qwen4-35b-a3b-gsq-rco-iq3_xxs` and `True`. Other engines may expose diff
 - **Strata CLI only.** In a Qwen4 kit run `.\Qwen4.cmd plan` to inspect it. `.\Qwen4.cmd` launches a separate 64K preset after confirmation. `.\Qwen4.cmd stop` stops that preset. Use Dev Manager for GPU choice, smaller contexts and verified weights.
 
 ## 5. Reproducible Codex session
+
+### Regular installation without a kit
+
+In a fresh PowerShell 7 window set both paths, the GPU index from `nvidia-smi` and the client (`web` or `bb`). This example requires a compatible RTX with Vision. Use `agent-catalog` to inspect variants. The location from `inventory` is a suggestion. The CLI uses the request path without saving a GUI preference. The first block only writes the request file and previews the plan.
+
+~~~powershell
+$manager = 'S:\TOOLS\Audion Dev Manager'
+$models = 'S:\AI\Models'
+$gpuIndex = 0
+$client = 'web'
+$env:AUDION_SYSTEM_ROOT = $manager
+$exe = Join-Path $manager 'App\AudionSystemManager.exe'
+$components = Join-Path (Split-Path -Parent $models) 'Strata-components'
+if (Test-Path -LiteralPath $components) { $env:STRATA_COMPONENTS_DIR = $components }
+$info = & $exe --workspace agent-recommend vision | Out-String | ConvertFrom-Json
+$card = @($info.devices | Where-Object { $_.device.index -eq $gpuIndex })
+if ($LASTEXITCODE -ne 0 -or $card.Count -ne 1 -or !$card[0].recommendation.model) { throw 'Check GPU and model' }
+$rec = $card[0].recommendation
+$req = @{model=$rec.model; device=$card[0].device.id; folder=$models; client=$client
+         context=$rec.context; vision=$true; dFlash=$false; port=8081}
+$file = Join-Path $env:TEMP "local-agent-$([guid]::NewGuid()).json"
+$req | ConvertTo-Json | Set-Content -LiteralPath $file -Encoding utf8
+$plan = & $exe --workspace agent-plan $file | Out-String | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$plan.hash) { throw 'Check plan' }
+$req | Select-Object model,folder,client,context,port | Format-List
+$plan | Select-Object downloadBytes,install,clientFolder,hash | Format-List
+~~~
+
+Review model, port, installs and download size. Zero bytes applies only to model assets. After approval, prepare in the same window. Stop and review any changed plan.
+
+~~~powershell
+& $exe --workspace agent-prepare $file $plan.hash | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'Preparation failed' }
+$plan = & $exe --workspace agent-plan $file | Out-String | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$plan.hash -or $plan.downloadBytes -ne 0 -or $plan.install.Count) { throw 'Review plan' }
+& $exe --workspace agent-serve $file $plan.hash | Out-Host
+~~~
+
+Keep the console open. Check `/v1/models` from another window. Use `bb.launcher` from the plan for BB. Enter STOP to end the server.
+
+### Exported kit with KIT.sha256 only
 
 Read START.md and the SKILL.md inside Audion Dev Manager. Start in the verified kit root. Never reuse another PC’s GPU UUID. Append the GPU index after bb if there are multiple RTX cards. Replace bb with web for a server without BB. Inspect first.
 

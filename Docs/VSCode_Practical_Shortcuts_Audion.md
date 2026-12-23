@@ -12,6 +12,8 @@
 - [My recommended practical set to memorize first](#my-recommended-practical-set-to-memorize-first)
 - [Notes for your setup](#notes-for-your-setup)
 
+Open **IDE → VS Code** in Dev Manager to review the installation and extension groups. In VS Code, use **Ctrl+K Ctrl+S** to check the actual bindings for your keyboard layout and active profile. A [local model](LOCAL_AGENT_START_EN.md) can be tested independently in Web.
+
 Windows-focused cheat sheet for everyday work in Markdown, code, terminal, search, and navigation.
 
 ## Markdown / Preview

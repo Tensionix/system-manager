@@ -2,6 +2,9 @@
 
 **Contents**
 
+- [Application and model locations](#application-and-model-locations)
+- [Task presets](#task-presets)
+- [Testing a model and exporting to Excel](#testing-a-model-and-exporting-to-excel)
 - [First local agent session](#first-local-agent-session)
 - [Update and remove Local AI components](#update-and-remove-local-ai-components)
 - [Connect Office OCR AI](#connect-office-ocr-ai)
@@ -26,14 +29,69 @@
 - [Keys](#keys)
 - [Network and privacy](#network-and-privacy)
 
+## Application and model locations
+
+Keep one application folder for daily use. The model directory can live elsewhere. Replace the example drive letter with your data drive.
+
+| Item | Example | Purpose |
+|---|---|---|
+| Dev Manager | `S:\TOOLS\Audion Dev Manager\Start.exe` | Starts the application. This folder contains App, Portable and settings. |
+| Models | `S:\AI\Models` | Select this parent directory. Keep weights, Vision projectors, adapters and engine subdirectories together. |
+| Strata components | `S:\AI\Strata-components` | Optional CUDA components already stored on the data drive. |
+| Clients | `S:\AI\Models\Clients` | Pi profiles and launchers for local IDEs. Web works without them. |
+
+1. Extract the full build once to a permanent directory or open the existing copy. Install a GPU driver on a new PC. The packaged application runs without an SDK.
+2. In **Local AI → Servers → Model folder**, choose `S:\AI\Models` and click **Save on this PC**. Use a directory on a fixed local non-system volume outside the application. Avoid links, network paths, drive roots, individual GGUF files and the Basalt subfolder.
+3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Start with Web. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
+4. Return to **Servers**, start the model and open **Web**. For BB, prepare **BB · Pi** separately and use **BB Local**. A regular BB shortcut may use a different environment. Stop the server before switching models.
+
+**After reinstalling Windows**, keep the existing application and data directories. Select the directory again if the path or computer name changed. A saved path for this host takes priority. Check the driver, engine dependencies and Python 3.12 for Basalt. A Python environment may refer to a previous system installation. Recreate IDE profiles and MCP registration as needed. Reuse verified weights when repairing the engine.
+
+**To transfer one folder**, optionally build a portable kit. It contains a separate application with selected engines and weights. In a finished kit, run `Verify.cmd` followed by `Dev Manager.cmd`. A normal data directory may have neither file.
+
+## Task presets
+
+Under **Scenarios → Local agent** or **Local AI → Servers**, select the GPU and choose a task. In the wizard this replaces the model selection with one model. It keeps the folder, client and port. Adjust settings and check additional models as needed. Review the size before downloading. Starting the server is a separate action.
+
+| Preset | Model | Context / Web output | Reasoning |
+|---|---|---|---|
+| General assistant | Glimmer with Vision | 32K / 8K | medium |
+| Programming | Glimmer | 64K / 16K | high |
+| Complex tasks | Glimmer | 64K / 32K | xhigh |
+| Documents and Vision | Glimmer with Vision | 128K / 16K | high |
+| File sorting | Glimmer | 16K / 4K | low |
+| Deep analysis | Glimmer IQ3_XXS on Strata | 16K / 8K | high |
+| Long documents | Glimmer | 64K / 16K | medium |
+| Agent work | Inkling | 32K / 8K | medium |
+| Batch processing | Qwen4 | 16K / 4K | low |
+| Document OCR | Gemma with Vision | 16K / 8K | auto |
+
+All Glimmer tasks except Deep analysis use Basalt STQ 2.00 on compatible Blackwell devices and Strata IQ2_XS on other RTX GPUs with at least 12 GB. All Glimmer presets disable DFlash 2. For long documents you can select 128K manually after checking available memory. Document OCR starts an image model. Prepare PDF page images separately. Batch processing explicitly selects Qwen4 with engine defaults for acceleration on Basalt or the n-gram table on Strata. Inkling and Gemma use llama.cpp on GPUs without Basalt support.
+
+The output limit includes reasoning. Generation settings apply to the built-in Web chat. BB and other IDEs control their own requests. Saving a running Glimmer profile includes the initial Web settings. Stop the server before switching tasks.
+
+## Testing a model and exporting to Excel
+
+1. Start the model in **Local AI → Servers**. Open **Benchmark**, choose a suite and output cap, then select **Run tests**. The tests use built-in examples and leave personal files and chats untouched.
+2. **Quick** checks exact JSON for three documents. **Practical** covers 14 file tasks and two Russian corrections. **Extended** checks two code edits, four planning steps, a Vision card and three markers in a long input. The image is excluded from scoring when Vision is off. Answers are compared with reference values. Generated code is never executed.
+3. **Auto** allows 1K for Quick and uses the profile cap otherwise. Enable one retry with a higher cap after truncation if the context allows. Expand **Results by task**. Green indicates a pass, red an incorrect answer, orange truncation and purple a loop. Check the reason on gray rows, including insufficient VRAM.
+4. **JSON** saves the latest run. **XLSX** exports this session to Summary and Attempts. Save before closing the app. Match context, output cap, effort, Vision and DFlash for comparisons. TTFT includes the first reasoning fragment. Memory samples cover the entire GPU. Blanks indicate missing readings.
+
+On Glimmer cards, Score measures the fraction of the BF16 result on three ISTA-DASLab tests. Top-1 measures next-token agreement with BF16 for Basalt. Compare values within each method. Hover for details.
+
+In **Scenarios → Portable kit**, keep the launch check enabled. The wizard starts one model per engine from the new folder. A failed launch leaves the kit intact. Run Verify.cmd and repeat Quick on the target PC, especially for engines skipped on the donor.
+
 ## First local agent session
 
 [Setup for a new computer and Codex](LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
 
-1. In a portable AI directory read **START.md**, run **Verify.cmd**, then **Dev Manager.cmd**. For a fresh install open Start.exe and choose what to download.
-2. In **Scenarios → Local agent** choose your GPU and Models folder. Use **RTX 20–40** to select from local files. When enough memory is available, the wizard suggests Strata Qwen4 at 64K. The fallback is llama.cpp Inkling at 16K. Review the download size.
-3. Select Web or BB · Pi. Close BB before profile setup. **Prepare → Servers → Start**. Qwen4 Vision requires the BF16 projector and q4_lite component. Open Web or **BB Local.cmd**. Recreate the profile on the destination computer after moving it.
-4. Try ScriptGuard Auto in Web for Basalt Qwen4. Disable the CJK ban when the original characters matter. Review suggested corrections before applying them.
+1. **Scenarios → Local agent**. Select the GPU, model directory and Web for a first chat. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
+2. **Local AI → Servers**. Confirm model and port, then click **Start → Web**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
+3. **Benchmark → Run tests**. Start with three documents. Practical tests file operations and Russian text. Extended checks code edits, planning, Vision and long input. JSON saves one run. XLSX saves this session. Export before closing.
+
+**BB Local** starts the installed BB with the Pi command on its process path and a dedicated profile. Regular BB works if Pi and the intended server are already configured. On `spawn pi ENOENT`, quit BB completely, check Node.js and prepare BB · Pi in the wizard. A Start menu shortcut is optional. A launch profile is separate from chat backups.
+
+In Local agent and Portable kit, pick a family tab. The counters show how many variants are checked in each family. Switching tabs preserves selections. Each row groups builds by engine. Sizes refer to files on disk. Hover for details. In the kit, the engine checkboxes above the tabs select that engine across all families.
 
 ## Update and remove Local AI components
 
@@ -43,7 +101,7 @@
 4. **Check revision** compares the SHA-256 of the same file in its original repository. Review the download size before saving changed weights alongside the original. The existing profile stays active. The new revision does not switch projectors, adapters or other model parts. Check compatibility before use.
 5. Choose **Recycle**, then review the path, file count and size. Changed content invalidates the plan. Removing an engine leaves weights in place. Untracked files, protected dependencies and portable kit contents are excluded. Use Scenarios to plan a different kit.
 
-Start with upstream Strata or llama.cpp on RTX 20–40. With 12 GB VRAM and 64 GB RAM, try Qwen3.8 Flash-Next IQ2_XS at 16K first. Monitor available memory with your usual apps open. If SSD paging persists, free memory or select a smaller variant. See [Strata requirements](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md).
+Check available RAM with your usual applications running. If paging persists, close unused programs, reduce context or select smaller weights.
 
 ## Connect Office OCR AI
 
@@ -51,14 +109,13 @@ In **Local AI → Servers** select an image-capable model, enable Vision, note t
 
 ## Scenarios → Portable kit
 
-To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
+Use this scenario to transfer a single folder to another PC. It creates an independent copy of Dev Manager. If the program and weights are already in place, point Servers to your existing model directory.
 
-1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
-2. Vision includes projectors for llama.cpp and Strata Qwen4. Gemma MTP is available with llama.cpp. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
-3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
-4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. An optional **Qwen4.cmd** is available for Strata Qwen4.
-
-Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
+1. Choose the source Models directory and check individual variants for the target GPU. For example, an RTX 4070 can use Glimmer on Strata and Inkling or Gemma on llama.cpp. Basalt is available on compatible SM 12.0 Blackwell cards.
+2. Check the actual engine path in the plan. The wizard can use Portable from the running manager or from an existing kit beside Models. Specify Portable explicitly if several copies exist.
+3. Vision adds Q8_0 for Strata Glimmer, BF16 for Strata Qwen4 and matching projectors for llama.cpp. Basalt has built-in support. MTP / DFlash adds matching files for Gemma on llama.cpp and Glimmer on Strata. Shared files are copied once.
+4. Choose a new folder on a local non-system volume, for example `E:\AI`. The picker adds AI to the chosen parent. An existing destination is refused. Review missing files and available space. Click **Build**, wait for SHA-256 verification and read the launch results for each engine if enabled.
+5. Transfer the whole directory. Install the GPU driver, run **Verify.cmd** before updating, then **Dev Manager.cmd**. Check the local GPU, Models directory, port and a short reply. Recreate IDE and MCP connections as needed. Accounts and chat history are outside this kit.
 
 ## First launch
 
@@ -78,8 +135,7 @@ and `Config` holds WSL settings. Recover from folder previews disks that can be 
 open after stopping its distribution, the Distributions page can authorize an engine shutdown.
 
 In Local AI, open Models and select a data volume. Dev Manager suggests the largest NVMe partition first, then SSD.
-Strata previews the download and Basalt shows the size of its selected weight file. The default local APIs are
-`127.0.0.1:8080` for Strata and `127.0.0.1:8081` for Basalt. Connection checks the model list and saves a separate
+Strata previews the download and Basalt shows the size of its selected weight file. Servers starts with port 8081 for all three engines. Workspace starts with 8080. Check the actual URL. Connection checks the model list and saves a separate
 OpenCode v2 configuration. Lemonade uses its official installer and its own model catalog. OpenVINO GenAI and
 llama.cpp offer basic setup and links to lightweight models.
 
@@ -108,7 +164,7 @@ Choose the installer version in **State**. With 3.12 as primary, installing 3.13
 
 ### Generation in Web chat
 
-Open **Generation** in the local launch card. The output limit includes reasoning and the final reply. A 64K window defaults to 16K output. Other defaults use at most half the window, capped at 16K. You can select up to 64K if there is room for input. For text conversations with a compatible tokenizer, Dev Manager checks the history and output limit before generation. The engine handles image tokens.
+Open **Generation** in the local launch card. The output limit includes reasoning and the final reply. Defaults use at most half the window, capped at 8K for Glimmer, 32K for Strata Qwen4 and 16K for other models. You can select up to 64K if there is room for input. For text conversations with a compatible tokenizer, Dev Manager checks the history and output limit before generation. The engine handles image tokens.
 
 Expand **Generation** in the chat to change the next request without restarting. Auto leaves the reasoning budget to the engine. Uncapped removes the separate reasoning cap while retaining the total output limit. Manual accepts a positive token count below that limit. Available options depend on the engine and model. Gemma supports thinking on or off. Gemma Vision on llama.cpp runs with thinking off. Strata receives the output limit without extra parameters.
 

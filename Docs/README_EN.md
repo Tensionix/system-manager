@@ -11,27 +11,31 @@
 - [Model downloads](#model-downloads)
 - [Why](#why)
 
+**One application, separate weights.** Open `Start.exe` in your permanent application directory, for example `S:\TOOLS\Audion Dev Manager`. In **Local AI → Servers → Model folder**, select `S:\AI\Models` and click **Save on this PC**. Use your actual paths. If both directories survive a Windows reinstall, reuse them without making another copy.
+
+[Русский](README_RU.md) · [User guide](USER_GUIDE_EN.md)
+
 Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL on Windows. The installer pages expose the options for each tool and apply profiles and extensions where available.
 
 ## First local agent session
 
 [Setup for a new computer and Codex](LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
 
-1. In a portable AI directory read **START.md**, run **Verify.cmd**, then **Dev Manager.cmd**. For a fresh install open Start.exe and choose what to download.
-2. In **Scenarios → Local agent** choose your GPU and Models folder. Use **RTX 20–40** to select from local files. When enough memory is available, the wizard suggests Strata Qwen4 at 64K. The fallback is llama.cpp Inkling at 16K. Review the download size.
-3. Select Web or BB · Pi. Close BB before profile setup. **Prepare → Servers → Start**. Qwen4 Vision requires the BF16 projector and q4_lite component. Open Web or **BB Local.cmd**. Recreate the profile on the destination computer after moving it.
-4. Try ScriptGuard Auto in Web for Basalt Qwen4. Disable the CJK ban when the original characters matter. Review suggested corrections before applying them.
+1. **Scenarios → Local agent**. Select the GPU, model directory and Web for a first chat. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
+2. **Local AI → Servers**. Confirm model and port, then click **Start → Web**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
+3. **Benchmark → Run tests**. Start with three documents. Practical tests file operations and Russian text. Extended checks code edits, planning, Vision and long input. JSON saves one run. XLSX saves this session. Export before closing.
+
+**BB Local** starts the installed BB with the Pi command on its process path and a dedicated profile. Regular BB works if Pi and the intended server are already configured. On `spawn pi ENOENT`, quit BB completely, check Node.js and prepare BB · Pi in the wizard. A Start menu shortcut is optional. A launch profile is separate from chat backups.
 
 ## Scenarios → Portable kit
 
-To prepare for a Windows reinstall or another PC, check individual models or select an engine to check its entire group. Choose for the target GPU. For example, use Basalt and llama.cpp on an RTX 5070, or Strata and llama.cpp on an RTX 4070. Basalt requires SM 12.0.
+Use this scenario to transfer a single folder to another PC. It creates an independent copy of Dev Manager. If the program and weights are already in place, point Servers to your existing model directory.
 
-1. Choose the Models folder containing your weights. The app looks for `Audion Dev Manager\Portable` beside Models, then uses its own Portable folder. You can specify a different Portable folder.
-2. Vision includes projectors for llama.cpp and Strata Qwen4. Gemma MTP is available with llama.cpp. The Inkling LoRA profile includes the base weights and adapter. The app copies shared files once.
-3. Enter a new folder on a local non-system drive, for example `E:\AI`. The picker appends AI to the selected parent. Check the total size and free space. If files are missing, install the engine or download the weights in Local AI and refresh the plan.
-4. Click **Build**. Wait for copying and SHA-256 verification. On the target PC install the NVIDIA driver, run **Verify.cmd**, then **Dev Manager.cmd**. Select the GPU and model under Local AI → Servers. An optional **Qwen4.cmd** is available for Strata Qwen4.
-
-Dev Manager creates an independent copy. Set up accounts, IDEs, chats and MCP registration separately. Strata may request extra files on first use. Verify the original files before updating them.
+1. Choose the source Models directory and check individual variants for the target GPU. For example, an RTX 4070 can use Glimmer on Strata and Inkling or Gemma on llama.cpp. Basalt is available on compatible SM 12.0 Blackwell cards.
+2. Check the actual engine path in the plan. The wizard can use Portable from the running manager or from an existing kit beside Models. Specify Portable explicitly if several copies exist.
+3. Vision adds Q8_0 for Strata Glimmer, BF16 for Strata Qwen4 and matching projectors for llama.cpp. Basalt has built-in support. MTP / DFlash adds matching files for Gemma on llama.cpp and Glimmer on Strata. Shared files are copied once.
+4. Choose a new folder on a local non-system volume, for example `E:\AI`. The picker adds AI to the chosen parent. An existing destination is refused. Review missing files and available space. Click **Build**, wait for SHA-256 verification and read the launch results for each engine if enabled.
+5. Transfer the whole directory. Install the GPU driver, run **Verify.cmd** before updating, then **Dev Manager.cmd**. Check the local GPU, Models directory, port and a short reply. Recreate IDE and MCP connections as needed. Accounts and chat history are outside this kit.
 
 ## Starting
 
@@ -46,7 +50,7 @@ Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in R
 From the extracted folder, use PowerShell to check hardware, available profiles and MCP registration. These commands do not install anything or load weights.
 
 ```powershell
-.\App\AudionSystemManager.exe --workspace inventory | Out-String
+.\App\AudionSystemManager.exe --workspace agent-recommend vision | Out-String
 .\App\AudionSystemManager.exe --workspace catalog | Out-String
 .\App\AudionSystemManager.exe --local-ai registration | Out-String
 ```
@@ -61,7 +65,7 @@ Open **Scenarios → Workspace** and choose a device, one IDE and the agents you
 
 Use **Scenarios → Workspace** for a complete profile or **Local AI → Models → Catalog** for individual files and public Hugging Face repositories. Select a non-system drive outside Dev Manager. Repeat the same download in the same folder to resume.
 
-Basalt has native Inkling and Qwen4 packages. Strata and llama.cpp can share the Inkling IQ3_S base. Compare the llama.cpp profiles with and without a single LoRA. [Download and recovery](USER_GUIDE_EN.md#model-downloads) · [RTX 5070 results in Russian](LOCAL_AI_COMPARISON_RU.md)
+Basalt supports Glimmer, Inkling, Qwen4 and Gemma in engine-specific packages. Strata and llama.cpp can share the Inkling IQ3_S base. Compare the llama.cpp profiles with and without a single LoRA. [Download and recovery](USER_GUIDE_EN.md#model-downloads) · [RTX 5070 results in Russian](LOCAL_AI_COMPARISON_RU.md)
 
 ## Why
 
