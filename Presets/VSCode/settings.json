@@ -1,0 +1,174 @@
+{
+  "security.workspace.trust.enabled": false,
+  "update.mode": "default",
+  "update.enableWindowsBackgroundUpdates": true,
+  "update.showReleaseNotes": false,
+  "extensions.autoUpdate": true,
+  "extensions.autoCheckUpdates": true,
+  "security.workspace.trust.banner": "never",
+  "security.workspace.trust.startupPrompt": "never",
+  "security.workspace.trust.untrustedFiles": "open",
+  "chat.mcp.gallery.enabled": true,
+  "chat.disableAIFeatures": true,
+  "workbench.startupEditor": "none",
+  "workbench.editor.enablePreview": false,
+  "workbench.tree.indent": 20,
+  "workbench.list.smoothScrolling": true,
+  "window.restoreWindows": "all",
+  "window.commandCenter": true,
+  "window.menuBarVisibility": "toggle",
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": true,
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1200,
+  "files.hotExit": "onExitAndWindowClose",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.trimFinalNewlines": true,
+  "files.autoGuessEncoding": true,
+  "files.associations": {
+    "*.md": "markdown",
+    "*.mdx": "markdown",
+    "*.cmd": "bat",
+    "*.bat": "bat",
+    "*.ps1": "powershell",
+    "*.yml": "yaml",
+    "*.yaml": "yaml"
+  },
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.renderWhitespace": "selection",
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  "editor.minimap.enabled": false,
+  "editor.smoothScrolling": true,
+  "editor.linkedEditing": true,
+  "editor.stickyScroll.enabled": true,
+  "editor.guides.indentation": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.quickSuggestions": {
+    "comments": "on",
+    "strings": "on",
+    "other": "on"
+  },
+  "breadcrumbs.enabled": true,
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/__pycache__": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true,
+    "**/.DS_Store": true
+  },
+  "files.exclude": {
+    "**/.git": false,
+    "**/.github": false,
+    "**/.vscode": false,
+    "**/__pycache__": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true
+  },
+  "git.autofetch": true,
+  "git.autorefresh": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.openRepositoryInParentFolders": "always",
+  "markdown.preview.breaks": true,
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  "markdown.copyFiles.destination": {
+    "**/*.md": "assets/${documentBaseName}/"
+  },
+  "markdown.validate.enabled": true,
+  "markdown.suggest.paths.enabled": true,
+  "markdown.preferences.quoteStyle": "double",
+  "markdownlint.config": {
+    "MD013": false,
+    "MD032": false,
+    "MD033": false,
+    "MD055": false,
+    "MD056": false,
+    "MD058": false,
+    "MD060": false
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    },
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.trimTrailingWhitespace": false
+  },
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4
+  },
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.PowerShell",
+    "editor.tabSize": 4
+  },
+  "[shellscript]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format",
+    "editor.tabSize": 2
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.Go",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  },
+  "[bat]": {
+    "editor.tabSize": 4
+  },
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.terminal.activateEnvironment": true,
+  "go.useLanguageServer": true,
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.copyOnSelection": false,
+  "terminal.integrated.enableMultiLinePasteWarning": false,
+  "todo-tree.ripgrep.ripgrep": "C:\\Users\\Audion\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-15.2.0-x86_64-pc-windows-msvc\\rg.exe",
+  "todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "CHECK",
+    "NOTE",
+    "HACK"
+  ],
+  "path-intellisense.extensionOnImport": true,
+  "cSpell.enabled": true,
+  "cSpell.language": "en,ru"
+}

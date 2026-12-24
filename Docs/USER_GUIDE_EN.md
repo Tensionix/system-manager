@@ -42,8 +42,12 @@ Keep one application folder for daily use. The model directory can live elsewher
 
 1. Extract the full build once to a permanent directory or open the existing copy. Install a GPU driver on a new PC. The packaged application runs without an SDK.
 2. In **Local AI → Servers → Model folder**, choose `S:\AI\Models` and click **Save on this PC**. Use a directory on a fixed local non-system volume outside the application. Avoid links, network paths, drive roots, individual GGUF files and the Basalt subfolder.
-3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Start with Web. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
-4. Return to **Servers**, start the model and open **Web**. For BB, prepare **BB · Pi** separately and use **BB Local**. A regular BB shortcut may use a different environment. Stop the server before switching models.
+3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Select **Engine only · no IDE**. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
+4. In **Servers**, start the model. **Web** opens the Strata or llama.cpp interface. Basalt opens its dashboard. Enable **Dev Manager chat** before starting if you want the optional built-in chat and its generation settings.
+
+**Already set up?** Open **Local AI → Installed → Check versions**. Review available IDE and engine updates, their sources and uninstall options. Retry unknown versions. Check VS Code on its own page and model revisions separately. Stop the affected program and check the target version before updating.
+
+**Choosing a client.** The default installs the engine and selected files. For terminal tasks choose **Pi CLI**, start the model and run the profile’s pi.cmd from your project directory. **BB · Pi** prepares a profile and launcher while keeping your plugins and global settings. Enable Pi in BB if needed and check any existing cloud features. Only **BB · Pi + Memory** opens BB during setup, enables Memory and third-party Memory Explorer with your user privileges, and disables AI titles, commit messages and voice across BB. Configure BB Connect separately in BB.
 
 **After reinstalling Windows**, keep the existing application and data directories. Select the directory again if the path or computer name changed. A saved path for this host takes priority. Check the driver, engine dependencies and Python 3.12 for Basalt. A Python environment may refer to a previous system installation. Recreate IDE profiles and MCP registration as needed. Reuse verified weights when repairing the engine.
 
@@ -85,8 +89,8 @@ In **Scenarios → Portable kit**, keep the launch check enabled. The wizard sta
 
 [Setup for a new computer and Codex](LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
 
-1. **Scenarios → Local agent**. Select the GPU, model directory and Web for a first chat. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
-2. **Local AI → Servers**. Confirm model and port, then click **Start → Web**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
+1. **Scenarios → Local agent**. Select the GPU, model directory and **Engine only · no IDE**. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
+2. **Local AI → Servers**. Confirm model and port, then click **Start**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
 3. **Benchmark → Run tests**. Start with three documents. Practical tests file operations and Russian text. Extended checks code edits, planning, Vision and long input. JSON saves one run. XLSX saves this session. Export before closing.
 
 **BB Local** starts the installed BB with the Pi command on its process path and a dedicated profile. Regular BB works if Pi and the intended server are already configured. On `spawn pi ENOENT`, quit BB completely, check Node.js and prepare BB · Pi in the wizard. A Start menu shortcut is optional. A launch profile is separate from chat backups.
@@ -119,7 +123,7 @@ Use this scenario to transfer a single folder to another PC. It creates an indep
 
 ## First launch
 
-Run **Start.exe**. For a new local installation open **Scenarios → Local Agent**, confirm the GPU, choose a model directory and review the download size before installing. The default client is BB with Pi. Use **BB LOCAL** to launch it with the configured environment.
+Run **Start.exe**. For a new local installation open **Scenarios → Local Agent**, confirm the GPU, choose a model directory and review the download size before installing.
 
 At 1920 × 1080 with 150% scaling the journal can share the window with the selected page. Collapse the sidebar for more space. The progress bar stays under the tabs when you switch sections. Hover effects follow the Windows animation setting.
 
@@ -158,8 +162,8 @@ Choose the installer version in **State**. With 3.12 as primary, installing 3.13
 ## Local AI → Servers
 
 1. Select Basalt, llama.cpp or Strata Terminal, a model and a device. Choose the parent model directory on a data drive, such as `D:\AI\Models`. It contains the `Basalt` and `llama.cpp` folders.
-2. Check the context and port 8081. The base window is 16K. A selected profile may use more. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the chat opens when the server is ready. Click **Web** to reopen it.
-3. **Web** opens Dev Manager chat on a temporary local port for all three engines. **Llama Chat** and **Basalt Dashboard** open the respective native interfaces. For an IDE on the same PC, copy **API** and **Model ID**. With port 8081, the API address is `http://127.0.0.1:8081/v1`. The chat address may differ.
+2. Check the context and port 8081. The base window is 16K. A selected profile may use more. Check available memory and make sure the port is free. Click **Start**. If automatic opening is enabled, the selected interface opens when the server is ready.
+3. **Web** opens the Strata or llama.cpp interface. Basalt opens its dashboard. Enable **Dev Manager chat** before starting if you want the optional built-in chat and its generation settings. For an IDE on the same PC, copy **API** and **Model ID**. The API address on port 8081 is `http://127.0.0.1:8081/v1`.
 4. Closing the browser tab leaves the server running. Click **Stop** before switching models, context or port. Closing Dev Manager normally ends the panel session. Manage the persistent server separately under **Scenarios → Basalt Server**.
 
 ### Generation in Web chat

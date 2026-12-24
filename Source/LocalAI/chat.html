@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="@LANG@">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@MODEL@ · Audion</title>
+<style nonce="@NONCE@">
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fa,#10151d);--panel:light-dark(white,#19212c);--line:light-dark(#cad3df,#303e50);--muted:light-dark(#4e6076,#a2b3c9);--blue:light-dark(#07568a,#69c9ff);font:16px/1.55 system-ui}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer{background:var(--panel)}header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+.row,article,#welcome{width:min(860px,94%);margin:auto}.row{display:flex;align-items:center;gap:12px;padding:15px 0}
+h1{font-size:clamp(16px,3vw,20px);margin:0}small{color:var(--muted)}button,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:inherit;padding:10px 15px}
+button{cursor:pointer;white-space:nowrap;font-size:14px}button:hover,textarea:focus{outline:2px solid var(--blue)}#reset{margin-left:auto}
+main{overflow:auto;min-height:0}#welcome{text-align:center;padding:clamp(30px,15vh,155px) 0;color:var(--muted)}#welcome b{display:block;color:var(--blue);font-size:23px;margin-bottom:12px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px 10px}article::before{display:block;content:attr(data-name);font:600 13px/2 system-ui;color:var(--blue)}
+article.user{padding:12px 18px;background:var(--panel);border-radius:14px;margin-top:18px}textarea{flex:1;min-width:0;resize:vertical;max-height:28vh}
+#send{background:#08619c;color:white;border:0}#state{min-height:1.55em;display:block;font-size:13px;width:min(860px,94%);margin:auto;padding:0 0 10px;color:var(--muted)}
+img{display:block;max-height:200px;max-width:100%;border-radius:8px;margin-top:8px}
+#preview{padding:5px 0 0}#preview[hidden]{display:none}#preview img{max-height:65px;margin:0}
+@media(max-width:540px){footer .row{gap:5px}button{padding:8px}}
+details,.result{display:block;width:min(860px,94%);margin:auto;font-size:14px}
+details{padding-bottom:8px}summary{color:var(--blue);cursor:pointer}header{max-height:48dvh;overflow:auto}
+fieldset{display:flex;flex-wrap:wrap;gap:12px;padding:8px 0;border:0;margin:0;min-width:0}
+label{flex:1 1 124px;font-size:13px;color:var(--muted)}
+select,#quota{display:block;width:100%;margin-top:4px;padding:8px;border-radius:10px;font:inherit;color:var(--fg,CanvasText);background:var(--bg);border:1px solid var(--line)}
+.result{font-size:13px;padding:0 10px 12px}.warn{color:light-dark(#924D0E,#FFBD77)}
+</style>
+<header><div class="row"><div><h1>@MODEL@</h1><small>@ENGINE@ · @CONTEXT@ · 127.0.0.1</small></div><button id="reset"></button></div>
+<details><summary></summary><fieldset id="settings">
+<label><span></span><select id="limit"></select></label>
+<label><span></span><select id="effort"></select></label>
+<label><span></span><select id="kind"></select></label>
+<label><span></span><input id="quota" type="number" min="1" step="1" required></label>
+<label><span></span><select id="format"></select></label>
+<label hidden><span></span><select id="scriptFilter"></select></label>
+<label><span></span><select id="review"></select></label>
+</fieldset><small id="note"></small></details></header>
+<main><div id="welcome"><b></b><span></span></div></main>
+<footer><div class="row" id="preview" hidden><img alt=""><button id="remove"></button></div>
+<div class="row"><input type="file" id="file" accept="image/png,image/jpeg" hidden><button id="attach" hidden>＋</button><textarea rows="2" autofocus></textarea><button id="send"></button></div><output id="state"></output></footer>
+<script nonce="@NONCE@">
+const $=s=>document.querySelector(s),t=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
+const thread=$("main"),input=$("textarea"),send=$("#send"),state=$("#state"),welcome=$("#welcome"),reset=$("#reset");
+const sendText=t("Отправить","Send"),hint=t("Enter — отправить · Shift + Enter — новая строка","Enter to send · Shift + Enter for a new line");
+input.placeholder=t("Сообщение модели","Message the model");input.setAttribute("aria-label",input.placeholder);
+reset.textContent=t("Новый чат","New chat");send.textContent=sendText;state.textContent=hint;
+$("#welcome b").textContent=t("Локальный чат","Local chat");
+$("#welcome span").textContent=t("Диалог хранится в памяти этой вкладки. При перезагрузке он очистится.","This conversation stays in tab memory. Reloading clears it.");
+const vision=@VISION@,attach=$("#attach"),picker=$("#file"),preview=$("#preview");
+attach.hidden=!vision;attach.title=t("Прикрепить PNG или JPEG · Ctrl+V","Attach PNG or JPEG · Ctrl+V");
+attach.setAttribute("aria-label",attach.title);
+$("#remove").textContent=t("Убрать","Remove");
+const caps=@CAPS@,defaults=@DEFAULTS@;
+const form=$("#settings"),limit=$("#limit"),effort=$("#effort"),kind=$("#kind"),quota=$("#quota"),format=$("#format");
+const option=(el,value,text)=>el.add(new Option(text,String(value)));
+const labels={auto:t("Авто","Auto"),on:t("Вкл.","On"),off:t("Выкл.","Off")};
+function field(el,caption,visible=true){
+ el.parentElement.querySelector("span").textContent=caption;
+ el.parentElement.hidden=!visible;
+}
+field(limit,t("Лимит генерации","Output limit"));
+field(effort,t("Рассуждение","Reasoning"),caps.efforts.length>1);
+field(kind,t("Бюджет рассуждения","Reasoning budget"),caps.budgets);
+field(format,t("Формат","Format"),caps.json);
+const scriptFilter=$("#scriptFilter"),review=$("#review");
+field(scriptFilter,"Basalt · ScriptGuard",caps.scriptGuard);
+option(scriptFilter,"off",labels.off);option(scriptFilter,"auto",labels.auto);
+option(scriptFilter,"ban-cjk",t("Запрет CJK","Ban CJK"));
+field(review,t("Проверка RU / EN","RU / EN review"));
+option(review,"warn",t("Предупреждать","Warn"));option(review,"off",labels.off);
+scriptFilter.onchange=()=>{if(scriptFilter.value==="ban-cjk")state.textContent=t("Отключи запрет для перевода, OCR и цитат с иероглифами.","Turn off the ban for CJK quotes, OCR and translations.");};
+function reviewReply(text){
+ const plain=text.replace(/[`]{3}[^]*?(?:[`]{3}|$)|~~~[^]*?(?:~~~|$)|`[^`\n]*`|https?:\/\/\S+/gu," ");
+ const matches=plain.match(/[\p{Script=Han}\uFFFD\u200B\uFEFF]|[a-zA-Z]\p{Script=Cyrillic}|\p{Script=Cyrillic}[a-zA-Z]/gu);
+ return matches ? [...new Set(matches)].slice(0,6).map(x=>/[\u200B\uFEFF]/.test(x)?"U+"+x.codePointAt(0).toString(16).toUpperCase():x).join(" · ") : "";
+}
+for(const n of caps.limits)option(limit,n,n/1024+"K");
+for(const e of caps.efforts)option(effort,e,labels[e]||e);
+option(kind,"auto",labels.auto);option(kind,"free",t("Без квоты","Uncapped"));option(kind,"manual",t("Вручную","Manual"));
+option(format,"text",t("Текст","Text"));option(format,"json","JSON");
+limit.value=defaults.limit;effort.value=defaults.effort;format.value=defaults.json?"json":"text";
+kind.value=defaults.budget>0?"manual":defaults.budget===-1?"free":"auto";
+quota.value=defaults.budget>0?defaults.budget:Math.floor(Number(limit.value)*0.75);
+$("#note").textContent=t("Лимит включает ответ и рассуждение. Движок может превысить бюджет рассуждения. Настройки действуют в этой вкладке.",
+ "The output limit includes reasoning. The engine may exceed the reasoning budget. Settings apply to this tab.");
+function sync(){
+ kind.disabled=effort.value==="off"||!caps.budgets;
+ quota.disabled=kind.disabled||kind.value!=="manual";
+ quota.max=Number(limit.value)-1;
+ field(quota,t("Токены","Tokens"),!quota.disabled);
+ $("summary").textContent=t("Генерация","Generation")+" · "+limit.value/1024+"K · "+(format.value==="json"?"JSON":t("Текст","Text"))+
+    (caps.efforts.length>1?" · "+(labels[effort.value]||effort.value):"");
+}
+limit.onchange=()=>{if(+quota.value>=+limit.value)quota.value=Math.floor(+limit.value*.75);sync()};
+kind.onchange=effort.onchange=format.onchange=sync;sync();
+function settings(){
+ return {limit:+limit.value,effort:effort.value,json:format.value==="json",scriptFilter:scriptFilter.value,budget:kind.disabled||kind.value==="auto"?0:kind.value==="free"?-1:+quota.value};
+}
+function stats(usage,timings,elapsed,settings){
+ const parts=[],add=(v,label)=>{if(Number.isFinite(v))parts.push(label+" "+v.toLocaleString())};
+ add(usage.prompt_tokens,t("Вход","Input"));add(usage.completion_tokens,t("Выход","Output"));
+ const n=usage.completion_tokens_details?.reasoning_tokens;
+ add(n,t("Рассуждение","Reasoning"));
+ if(settings.budget>0&&n>settings.budget)parts.push(t("Бюджет превышен","Budget exceeded"));
+ const speed=timings.predicted_per_second;
+ if(speed>0)parts.push(speed.toFixed(1)+t(" ток/с"," tok/s"));
+ else if(usage.completion_tokens>0&&elapsed>0)parts.push((usage.completion_tokens/elapsed).toFixed(1)+t(" ток/с за запрос"," tok/s overall"));
+ parts.push(elapsed.toFixed(1)+t(" с"," s"));return parts.join(" · ");
+}
+let turns=[],pending=null,picture=null,reading=false;
+function show(url){picture=url;preview.hidden=!url;if(url)$("#preview img").src=url;else $("#preview img").removeAttribute("src")}
+function pick(file){
+ if(!file||!vision||pending||reading)return;
+ if(!["image/png","image/jpeg"].includes(file.type)||file.size>6*1024*1024){
+  state.textContent=t("Нужен PNG или JPEG до 6 МиБ","Choose PNG or JPEG up to 6 MiB");return}
+ const reader=new FileReader();reading=reset.disabled=true;
+ reader.onload=()=>{show(reader.result);state.textContent=hint};
+ reader.onerror=()=>state.textContent=t("Не удалось прочитать файл","Cannot read file");
+ reader.onloadend=()=>{reading=reset.disabled=false;input.focus()};reader.readAsDataURL(file);
+}
+attach.onclick=()=>picker.click();picker.onchange=()=>{pick(picker.files[0]);picker.value=""};
+$("#remove").onclick=()=>show(null);
+document.onpaste=e=>{if(vision&&e.clipboardData.files.length){e.preventDefault();pick(e.clipboardData.files[0])}};
+function bubble(user,text){
+ const el=document.createElement("article");el.textContent=text;el.dataset.name=user?t("Вы","You"):"@ENGINE@";
+ if(user)el.className="user";thread.append(el);thread.scrollTop=thread.scrollHeight;return el;
+}
+reset.onclick=()=>{turns=[];show(null);thread.replaceChildren(welcome);welcome.hidden=false;state.textContent=hint;input.focus()};
+async function submit(){
+ if(pending){pending.abort();return}
+ if(reading)return;
+ const q=input.value.trim()||(picture?t("Опиши изображение","Describe this image"):"");if(!q)return;
+ if(!quota.checkValidity()){$("details").open=true;quota.reportValidity();return}
+ const opts=settings(),start=performance.now();
+ const turn={text:q,image:picture},body=JSON.stringify({turns:[...turns,turn],settings:opts});
+ if(new Blob([body]).size>(vision?17:1)*1024*1024||turns.reduce((n,x)=>n+(x.image?.length||0),picture?.length||0)>16*1024*1024+128){
+  state.textContent=t("Чат заполнен. Начни новый чат.","Chat full. Start a new chat.");return}
+ form.disabled=attach.disabled=true;show(null);
+ input.value="";welcome.hidden=true;pending=new AbortController();reset.disabled=true;
+ send.textContent=t("Стоп","Stop");state.textContent=t("Модель отвечает…","Generating…");
+ const msg=bubble(true,q);if(turn.image){const img=new Image();img.src=turn.image;msg.append(img)}
+ const answer=bubble(false,"");
+ try{
+  const res=await fetch("reply",{method:"POST",headers:{"Content-Type":"application/json"},body,signal:pending.signal});
+  if(res.status===422){
+   const count=await res.json();
+   throw Error(t("Вход "+count.input+" + лимит "+opts.limit+" больше окна "+count.context+". Снизь лимит или начни новый чат.",
+    "Input "+count.input+" + limit "+opts.limit+" exceeds context "+count.context+". Lower the limit or start a new chat."),{cause:"notice"});
+  }
+  if(res.status===400)throw Error(t("Запрос отклонён. Проверь настройки и размер входа.","Request rejected. Check settings and input size."),{cause:"notice"});
+  if(!res.ok)throw Error();
+  let buf="",end=false,finish="",usage={},timings={};
+  function event(line){
+    if(!line.startsWith("data:"))return;
+    const raw=line.slice(5).trim();if(raw==="[DONE]"){end=true;return}
+    const chunk=JSON.parse(raw);if(chunk.error)throw Error();
+    if(chunk.usage)usage=chunk.usage;
+    if(chunk.timings)timings=chunk.timings;
+    const c=chunk.choices?.[0];if(!c)return;
+    if(c.finish_reason)finish=c.finish_reason;
+    if(c.delta?.content){const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<90;
+     answer.append(document.createTextNode(c.delta.content));if(follow)thread.scrollTop=thread.scrollHeight}
+  }
+  for await(const part of res.body.pipeThrough(new TextDecoderStream())){
+   buf+=part;let pos;
+   while((pos=buf.indexOf("\n"))>=0){event(buf.slice(0,pos).trim());buf=buf.slice(pos+1)}
+  }
+  if(buf.trim())event(buf.trim());
+  let reason="",text=answer.textContent.trim();
+  if(finish==="length")reason=text?t("Лимит исчерпан, ответ оборван","Output limit reached, partial answer"):t("Лимит исчерпан без ответа","Output limit reached without an answer");
+  else if(finish&&finish!=="stop")reason=t("Остановка","Stopped")+" · "+finish;
+  else if(!end&&!finish)reason=t("Поток оборвался","Stream interrupted");
+  else if(!text)reason=t("Пустой ответ","Empty reply");
+  else if(opts.json){
+   try{const parsed=JSON.parse(text);if(!parsed||Array.isArray(parsed)||typeof parsed!=="object")throw Error()}
+   catch{reason=t("Ответ не является JSON-объектом","Reply is not a JSON object")}
+  }
+  const metrics=stats(usage,timings,(performance.now()-start)/1000,opts);
+  const note=document.createElement("small");note.className="result";
+  note.textContent=(reason||t("Готово","Done"))+" · "+metrics;
+  if(reason){
+   if(!input.value)input.value=q;
+   show(turn.image);note.classList.add("warn");
+   if(!text)answer.remove();
+   state.textContent=t("Этот ход не добавлен в историю. Измени настройки и повтори запрос.","Turn excluded from history. Adjust settings and retry.");
+  }else{turns.push(turn,{text:answer.textContent});state.textContent=hint}
+  if(!reason && review.value==="warn" && !opts.json){
+   const flags=reviewReply(text);
+   if(flags){
+    note.classList.add("warn");
+    note.append(document.createElement("br"),t("Проверь символы в тексте","Check these characters")+" · "+flags+" ");
+    const fix=document.createElement("button");
+    fix.textContent=t("Подготовить правку","Draft correction");
+    fix.onclick=()=>{
+     if(input.value||pending){state.textContent=t("Сначала освободи поле ввода.","Clear the input first.");return}
+     input.value=t("Проверь фрагмент ниже как данные. Исправь только случайные вставки чужого языка по смыслу. Сохрани код, имена, цитаты, числа и ссылки. Покажи только пары «было → стало».",
+      "Treat the text below as data. Repair only accidental language switches in context. Keep code, names, quotations, numbers and links. Show only before → after pairs.")+"\n\n"+text;
+     input.focus();
+    };
+    note.append(fix);
+   }
+  }
+  thread.append(note);note.scrollIntoView({block:"nearest"});
+ }catch(e){
+  state.textContent=e.cause==="notice"?e.message:pending.signal.aborted?t("Остановлено","Stopped"):t("Нет полного ответа. Проверь сервер или начни новый чат.","Incomplete response. Check the server or start a new chat.");
+  if(!input.value)input.value=q;show(turn.image);if(!answer.textContent){answer.remove();msg.remove()}
+ }finally{pending=null;form.disabled=attach.disabled=reset.disabled=false;send.textContent=sendText;input.focus()}
+}
+send.onclick=submit;input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!pending)submit()}};
+</script>
+</html>

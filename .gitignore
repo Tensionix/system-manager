@@ -1,0 +1,11 @@
+App/
+._runtime/
+Source/bin/
+Source/obj/
+Engine/Tests/bin/
+Engine/Tests/obj/
+tmp/
+Download/
+Portable/
+config/settings.json
+config/presets.json

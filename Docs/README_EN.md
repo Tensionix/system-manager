@@ -21,8 +21,8 @@ Audion Dev Manager sets up development tools, IDEs, AI agents, Local AI and WSL 
 
 [Setup for a new computer and Codex](LOCAL_AGENT_START_EN.md) covers transfer, BB dependencies, Vision verification, the CLI plan and reviewing text with Inkling.
 
-1. **Scenarios → Local agent**. Select the GPU, model directory and Web for a first chat. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
-2. **Local AI → Servers**. Confirm model and port, then click **Start → Web**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
+1. **Scenarios → Local agent**. Select the GPU, model directory and **Engine only · no IDE**. On a suitable RTX with 12 GB or more, try Glimmer 32K with Vision. Leave DFlash 2 off on 12 GB. **RTX 20–40** looks for compatible files already present. Check installers and download size before preparing.
+2. **Local AI → Servers**. Confirm model and port, then click **Start**. To add an IDE, return to the wizard. Prepare **BB · Pi** with BB closed and launch **BB Local**. Stop the server before switching models.
 3. **Benchmark → Run tests**. Start with three documents. Practical tests file operations and Russian text. Extended checks code edits, planning, Vision and long input. JSON saves one run. XLSX saves this session. Export before closing.
 
 **BB Local** starts the installed BB with the Pi command on its process path and a dedicated profile. Regular BB works if Pi and the intended server are already configured. On `spawn pi ENOENT`, quit BB completely, check Node.js and prepare BB · Pi in the wizard. A Start menu shortcut is optional. A launch profile is separate from chat backups.
@@ -42,7 +42,7 @@ Use this scenario to transfer a single folder to another PC. It creates an indep
 `Start.exe`. The details are in the [user guide](USER_GUIDE_EN.md).
 
 1. For a new installation open **Scenarios → Local Agent**. Check the engine, destination and download size. Start with one model.
-2. For chat open **Local AI → Servers**, select a model, click **Start**, then **Web**. Use **BB LOCAL** to launch BB with Pi.
+2. For chat open **Local AI → Servers**, select a model, enable **Dev Manager chat** and click **Start**. To use the engine interface leave the chat option off. Use **BB LOCAL** to launch BB with Pi.
 3. For a one-off Codex task connect [MCP (Russian)](CODEX_LOCAL_RU.md) and verify the host with `audion_status`.
 
 Use the agent skill (`SKILL.md` in the archive root) or [the scenario guide in Russian](SCENARIOS_RU.md) to run selected installers in order and set up a Basalt server with a Markdown handoff for client machines.

@@ -1,0 +1,58 @@
+[
+  {
+    "Name": "GPT / ChatGPT",
+    "Agent": "codex",
+    "Native": "Войди через Codex CLI, приложение ChatGPT или расширение Codex. Подходящий план ChatGPT даёт доступ в этих клиентах.",
+    "Api": "OpenAI Platform оплачивается отдельно. Приложения с официальным Sign in with ChatGPT могут запросить разрешение на использование плана.",
+    "Boundary": "Проверяй, что приложение использует зарегистрированный поток OpenAI и запрашивает доступ к плану. Сессию браузера и токены Codex обслуживает штатный клиент.",
+    "Docs": "https://learn.chatgpt.com/docs/auth"
+  },
+  {
+    "Name": "Claude",
+    "Agent": "claude",
+    "Native": "Вход в опубликованный Claude Code через браузер использует подходящий план Claude.",
+    "Api": "Для стороннего провайдера моделей используй ключ Claude Console или поддерживаемого облака и его биллинг.",
+    "Boundary": "Anthropic ограничивает маршрутизацию чужих Claude.ai OAuth-токенов. Штатный вход пользователя в оригинальный CLI и API-провайдер описаны отдельно в правилах Claude Code.",
+    "Docs": "https://code.claude.com/docs/en/legal-and-compliance"
+  },
+  {
+    "Name": "Antigravity",
+    "Agent": "antigravity",
+    "Native": "Официальные Antigravity App, agy и расширения IDE используют вход Google. Доступ и лимиты зависят от плана.",
+    "Api": "Для интеграций применяй официальный Antigravity SDK или Gemini API с их условиями доступа.",
+    "Boundary": "Квоту подписки проверяй в поддерживаемом клиенте Google. Перенос сессии из браузера в сторонний шлюз находится за пределами описанного входа.",
+    "Docs": "https://antigravity.google/docs/cli/install/"
+  },
+  {
+    "Name": "Grok",
+    "Agent": "grok",
+    "Native": "Войди в Grok Build через браузер. Проверь способ подключения в выбранной IDE. Для BB доступен ACP, для Orca — CLI. В T3 Code отдельно проверь вход и оплату через SDK.",
+    "Api": "XAI_API_KEY подключает xAI API с отдельным биллингом. Это подходит для клиентов с провайдером xAI и автоматизации.",
+    "Boundary": "Доступ по подписке проверяй в профиле Grok Build. Внешний клиент должен пользоваться документированным входом или ключом, выданным xAI.",
+    "Docs": "https://docs.grok.com/build/overview"
+  },
+  {
+    "Name": "Kimi",
+    "Agent": null,
+    "Native": "Kimi Code CLI, Desktop и расширение VS Code поддерживают вход Kimi. В OpenCode, Claude Code и Codex есть описанные Kimi маршруты.",
+    "Api": "Для стороннего агента возьми ключ Kimi Code Console и endpoint плана своего региона. Kimi Platform API оплачивается отдельно.",
+    "Boundary": "Kimi Code рассчитан на интерактивную работу. Подмена идентификатора клиента может привести к приостановке преимуществ подписки.",
+    "Docs": "https://www.kimi.com/en/help/kimi-code/third-party-agents"
+  },
+  {
+    "Name": "GLM / Z.AI",
+    "Agent": null,
+    "Native": "GLM Coding Plan поддерживает выбранные агентские инструменты, включая OpenCode, Claude Code и Codex. В OpenCode выбери Z.AI Coding Plan.",
+    "Api": "Введи ключ Coding Plan в провайдер плана. Обычный провайдер Z.AI использует общий API и отдельные правила оплаты.",
+    "Boundary": "Сопоставь инструмент и назначение с условиями плана. Для сервисной интеграции используй условия публичного API.",
+    "Docs": "https://docs.z.ai/devpack/tool/opencode"
+  },
+  {
+    "Name": "DeepSeek",
+    "Agent": null,
+    "Native": "DeepSeek описывает подключение API к Codex и Claude Code. В OpenCode используй провайдер DeepSeek с ключом платформы.",
+    "Api": "API работает по ключу и списывает расход с баланса. Для веб-чата и API применяются разные способы доступа.",
+    "Boundary": "Подключай агент через документированный API. Для запросов из IDE используй ключ DeepSeek Platform.",
+    "Docs": "https://api-docs.deepseek.com/quick_start/agent_integrations/codex/"
+  }
+]

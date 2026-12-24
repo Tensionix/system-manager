@@ -23,8 +23,12 @@ Keep one application folder for daily use. The model directory can live elsewher
 
 1. Extract the full build once to a permanent directory or open the existing copy. Install a GPU driver on a new PC. The packaged application runs without an SDK.
 2. In **Local AI → Servers → Model folder**, choose `S:\AI\Models` and click **Save on this PC**. Use a directory on a fixed local non-system volume outside the application. Avoid links, network paths, drive roots, individual GGUF files and the Basalt subfolder.
-3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Start with Web. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
-4. Return to **Servers**, start the model and open **Web**. For BB, prepare **BB · Pi** separately and use **BB Local**. A regular BB shortcut may use a different environment. Stop the server before switching models.
+3. Open **Scenarios → Local agent**. Confirm the GPU, folder, model and Vision setting. Select **Engine only · no IDE**. Check the plan before preparing. Expect zero download bytes for existing weights. If gigabytes appear, check the selected variant, file names, revision, layout and optional assets.
+4. In **Servers**, start the model. **Web** opens the Strata or llama.cpp interface. Basalt opens its dashboard. Enable **Dev Manager chat** before starting if you want the optional built-in chat and its generation settings.
+
+**Already set up?** Open **Local AI → Installed → Check versions**. Review available IDE and engine updates, their sources and uninstall options. Retry unknown versions. Check VS Code on its own page and model revisions separately. Stop the affected program and check the target version before updating.
+
+**Choosing a client.** The default installs the engine and selected files. For terminal tasks choose **Pi CLI**, start the model and run the profile’s pi.cmd from your project directory. **BB · Pi** prepares a profile and launcher while keeping your plugins and global settings. Enable Pi in BB if needed and check any existing cloud features. Only **BB · Pi + Memory** opens BB during setup, enables Memory and third-party Memory Explorer with your user privileges, and disables AI titles, commit messages and voice across BB. Configure BB Connect separately in BB.
 
 **After reinstalling Windows**, keep the existing application and data directories. Select the directory again if the path or computer name changed. A saved path for this host takes priority. Check the driver, engine dependencies and Python 3.12 for Basalt. A Python environment may refer to a previous system installation. Recreate IDE profiles and MCP registration as needed. Reuse verified weights when repairing the engine.
 
@@ -34,17 +38,17 @@ Keep one application folder for daily use. The model directory can live elsewher
 
 Web chat only requires the model server. For project work BB runs Pi, which sends requests to the model through the local API. **BB Local** starts your installed BB with Pi. The command file sets the path to Pi for that process and selects a profile under `Clients` in the model directory. Keep a single installation of BB.
 
-On a new Windows system, check the GPU driver, network access and WinGet for system dependencies. A folder named AI is optional. Saving a path such as `D:\Data\Weights` creates the directory. The plan can include the engine, Node.js LTS, Git, Pi and BB. Preparation retrieves missing files, creates a profile and `BB Local.cmd`, opens BB and enables Pi, Memory and the third-party Memory Explorer. The plugin has your user privileges. Preparation disables AI thread titles, commit messages and voice across BB. Review these changes first. Create a Windows shortcut separately if desired.
+On a new Windows system, check the GPU driver, network access and WinGet for system dependencies. A folder named AI is optional. Saving a path such as `D:\Data\Weights` creates the directory. The plan can include the engine, Node.js LTS, Git, Pi and BB.
 
 After a BB update, quit BB fully and test a short prompt and an image. If Web still works, keep the weights and check the Pi path, profile, port and BB plugins. A change to the BB CLI can require a Dev Manager update. Rebuilding a profile will not recover chat history.
 
-The 2.27.0 wizard offers standalone OpenCode and Orca with OpenCode. It does not configure BB with OpenCode.
+The 2.28.0 wizard offers standalone OpenCode and Orca with OpenCode. It does not configure BB with OpenCode.
 
-**RTX with 12 GB or more.** In Scenarios → Local agent, choose a GPU, a local Models directory and Web. Review the recommendation and download size. On a 12 GB Blackwell SM 12.0 card start with Basalt STQ 2.00. For other 12 GB RTX cards try Strata IQ2_XS with the Q8_0 Vision projector on CPU. Keep 32K context, Vision enabled and DFlash 2 off on 12 GB. Select Prepare, then Local AI → Servers → Start. If allocation fails, stop other workloads or switch to Strata. Larger cards have additional choices. A saved profile takes precedence.
+**RTX with 12 GB or more.** In Scenarios → Local agent, choose a GPU, a local Models directory and Engine only. Review the recommendation and download size. On a 12 GB Blackwell SM 12.0 card start with Basalt STQ 2.00. For other 12 GB RTX cards try Strata IQ2_XS with the Q8_0 Vision projector on CPU. Keep 32K context, Vision enabled and DFlash 2 off on 12 GB. Select Prepare, then Local AI → Servers → Start. If allocation fails, stop other workloads or switch to Strata. Larger cards have additional choices. A saved profile takes precedence.
 
-Run **Benchmark** on the active server and save the report. Quick warms up once and scores three synthetic text documents, including missing and extra IDs, first token latency, speed and sampled GPU memory. Run Extended with Vision enabled for the built-in image check. Export the session with XLSX before closing. Save the Glimmer launch profile separately for reuse on this machine. In Web, 32K with an 8K output allowance leaves up to 24K for the entire input, including history, tools and images. For short tasks try 1–2K output first and check for truncation.
+Run **Benchmark** on the active server and save the report. Quick warms up once and scores three synthetic text documents, including missing and extra IDs, first token latency, speed and sampled GPU memory. Run Extended with Vision enabled for the built-in image check. Export the session with XLSX before closing. Save the Glimmer launch profile separately for reuse on this machine. In Dev Manager chat, 32K with an 8K output allowance leaves up to 24K for the entire input, including history, tools and images. For short tasks try 1–2K output first and check for truncation.
 
-Start with one model on one computer. Choose Web for a quick chat or BB with Pi for project work. This route needs neither a cloud model account nor MCP registration. Replace E:\AI throughout with the actual location.
+Start with one model on one computer. Choose Pi or BB with Pi for project work. This route needs neither a cloud model account nor MCP registration. Replace E:\AI throughout with the actual location.
 
 ## 1. Start here
 
@@ -78,9 +82,9 @@ Allow roughly 20 GiB plus a margin for first-run preparation in Models\Strata. O
 
 ## 3. First chat and Vision check
 
-1. Choose one starting model, **Web** or **BB · Pi**, context and port 8081. Enable Vision for the image test. Expect **0 bytes** of new weights for a complete kit. If the plan lists gigabytes, check the path, selected models and options before approval.
-2. Close BB completely before preparing it. Review dependencies and click **Prepare**. The wizard may install BB, Git, Node.js ≥ 22.19 and Pi. It creates a new machine-specific profile under Models\Clients. BB setup enables built-in Memory and the full-trust third-party Memory Explorer plug-in. It disables automatic thread titles, commit messages and the voice service across BB projects. Use Web if you prefer to avoid these changes. Web can be tested without an IDE.
-3. Click **Servers**, confirm GPU, model, context, Vision and port, then **Start**. Wait for readiness. In **Local AI → Servers** open **Web** or run **BB Local.cmd** from the kit root. Select Pi with the local model in BB and start a fresh chat. The standard Start menu shortcut may not locate this copy of Pi.
+1. Choose one starting model, **Engine only · no IDE** or **BB · Pi**, context and port 8081. Enable Vision for the image test. Expect **0 bytes** of new weights for a complete kit. If the plan lists gigabytes, check the path, selected models and options before approval.
+2. Review dependencies and click **Prepare**. Close BB before setting up either BB profile. The plan lists required components. Use the profile prepared on this computer under `Models\Clients`.
+3. Click **Servers**, check the GPU, model, context, Vision and port, then **Start**. Wait for readiness. If you prepared BB, run **BB Local.cmd** and select Pi and the active model.
 4. Ask for the exact reply “OK”. Attach a small image with a known number and amount without revealing the answer. Compare digits, punctuation and spaces. In another PowerShell window check the model and Vision capability of the running Strata instance. Substitute your port if needed.
 
 ~~~powershell
@@ -102,13 +106,13 @@ Expect `qwen4-35b-a3b-gsq-rco-iq3_xxs` and `True`. Other engines may expose diff
 
 ### Regular installation without a kit
 
-In a fresh PowerShell 7 window set both paths, the GPU index from `nvidia-smi` and the client (`web` or `bb`). This example requires a compatible RTX with Vision. Use `agent-catalog` to inspect variants. The location from `inventory` is a suggestion. The CLI uses the request path without saving a GUI preference. The first block only writes the request file and previews the plan.
+In a fresh PowerShell 7 window set both paths, the GPU index from `nvidia-smi` and the client (`native` or `bb-pi`). This example requires a compatible RTX with Vision. Use `agent-catalog` to inspect variants. The location from `inventory` is a suggestion. The CLI uses the request path without saving a GUI preference. The first block only writes the request file and previews the plan.
 
 ~~~powershell
 $manager = 'S:\TOOLS\Audion Dev Manager'
 $models = 'S:\AI\Models'
 $gpuIndex = 0
-$client = 'web'
+$client = 'native'
 $env:AUDION_SYSTEM_ROOT = $manager
 $exe = Join-Path $manager 'App\AudionSystemManager.exe'
 $components = Join-Path (Split-Path -Parent $models) 'Strata-components'
@@ -141,7 +145,7 @@ Keep the console open. Check `/v1/models` from another window. Use `bb.launcher`
 
 ### Exported kit with KIT.sha256 only
 
-Read START.md and the SKILL.md inside Audion Dev Manager. Start in the verified kit root. Never reuse another PC’s GPU UUID. Append the GPU index after bb if there are multiple RTX cards. Replace bb with web for a server without BB. Inspect first.
+Read START.md and the SKILL.md inside Audion Dev Manager. Start in the verified kit root. Never reuse another PC’s GPU UUID. For multiple RTX cards append the GPU index after native. Replace native with bb-pi for BB without plugin changes. Preview first.
 
 ~~~powershell
 Set-Location 'E:\AI'
@@ -149,7 +153,7 @@ $env:AUDION_SYSTEM_ROOT = Join-Path $PWD 'Audion Dev Manager'
 $env:STRATA_COMPONENTS_DIR = Join-Path $PWD 'Strata-components'
 $exe = Join-Path $env:AUDION_SYSTEM_ROOT 'App\AudionSystemManager.exe'
 $file = Join-Path $env:TEMP "local-agent-$PID.json"
-$req = & $exe --workspace kit-profile bb | ConvertFrom-Json
+$req = & $exe --workspace kit-profile native | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0 -or !$req.model) { throw 'Check GPU / Models' }
 $req | ConvertTo-Json -Depth 6 | Set-Content $file -Encoding utf8
 $plan = & $exe --workspace agent-plan $file | ConvertFrom-Json
@@ -173,7 +177,7 @@ Keep the console open. Probe the API from a second shell. Start BB Local.cmd for
 
 ## 6. Review RU/EN output
 
-For Basalt Qwen4 in Web, try ScriptGuard Auto. Use Ban CJK only when Chinese, Japanese and Korean text is unwanted. Disable it for OCR, translation and quotations. Web flags suspicious characters without rewriting the answer. A follow-up still uses the selected model.
+For Basalt Qwen4 in Dev Manager chat, try ScriptGuard Auto. Use Ban CJK only when Chinese, Japanese and Korean text is unwanted. Disable it for OCR, translation and quotations. Dev Manager chat flags suspicious characters without rewriting the answer. A follow-up still uses the selected model.
 
 Save a UTF-8 draft. In Audion Dev Manager with Python 3.12 run the first command. Use the second only after starting local Inkling and checking its port.
 
