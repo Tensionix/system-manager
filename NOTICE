@@ -1,23 +1,13 @@
-Audion System Manager
-Copyright 2026 Tensionix
+Audion Dev Manager
+Copyright 2026 Audion
 
-Licensed under the Apache License, Version 2.0 (see the file LICENSE).
+This product is licensed under the Apache License, Version 2.0.
+A copy of the License is provided in "LICENSE".
 
-Trademark. "Audion" and the Audion mark are trademarks of the author (Tensionix).
-The Apache License 2.0 (section 6) grants no right to use the names, trademarks or
-logos of the author, except as needed to describe where the program comes from.
-A copy or a modified version of this program must not be presented under the name
-Audion or with the Audion mark.
+This product includes software developed by Audion.
+"Audion" and the Audion mark identify the author of this project and are
+not licensed for use as a name or brand of derivative works.
 
-Third-party programs (PowerShell, Windows Terminal, Python, Visual Studio Code, the VS Code
-extensions named in Presets\VSCode, ripgrep, Git for Windows, GitHub CLI, the Cascadia
-fonts, Claude Code, Codex, Grok Build, Antigravity CLI) are downloaded from their own
-sources (GitHub, python.org, Microsoft, the Visual Studio Marketplace, WinGet, claude.ai,
-chatgpt.com, x.ai, antigravity.google) at the user's request and installed under their own licenses and terms. The
-program contains none of their code.
-
-Icons: Lucide (ISC), Simple Icons (CC0), Devicons (MIT) - the marks of Python, VS Code,
-Git, GitHub, Claude, OpenAI and Grok belong to their owners and only name the programs. Fonts: JetBrains Mono and
-Inter (SIL Open Font License).
-
-The upstream sources and licenses for the additional IDE and Local AI icons are recorded in licenses/PRODUCT-MARKS.txt.
+Third-party components shipped with this product keep their own licences.
+The full list, with the notices those licences require, is in the "licenses"
+folder next to the program.

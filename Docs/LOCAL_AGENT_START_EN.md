@@ -42,7 +42,7 @@ On a new Windows system, check the GPU driver, network access and WinGet for sys
 
 After a BB update, quit BB fully and test a short prompt and an image. If Web still works, keep the weights and check the Pi path, profile, port and BB plugins. A change to the BB CLI can require a Dev Manager update. Rebuilding a profile will not recover chat history.
 
-The 2.28.0 wizard offers standalone OpenCode and Orca with OpenCode. It does not configure BB with OpenCode.
+The 2.29.0 wizard offers standalone OpenCode and Orca with OpenCode. It does not configure BB with OpenCode.
 
 **RTX with 12 GB or more.** In Scenarios → Local agent, choose a GPU, a local Models directory and Engine only. Review the recommendation and download size. On a 12 GB Blackwell SM 12.0 card start with Basalt STQ 2.00. For other 12 GB RTX cards try Strata IQ2_XS with the Q8_0 Vision projector on CPU. Keep 32K context, Vision enabled and DFlash 2 off on 12 GB. Select Prepare, then Local AI → Servers → Start. If allocation fails, stop other workloads or switch to Strata. Larger cards have additional choices. A saved profile takes precedence.
 
@@ -52,7 +52,11 @@ Start with one model on one computer. Choose Pi or BB with Pi for project work. 
 
 ## 1. Start here
 
-**Existing kit.** Copy the entire AI directory to a local data drive. E:\AI should contain Verify.cmd, Dev Manager.cmd, KIT.sha256, Models and Audion Dev Manager side by side. Strata also needs Strata-components. Run Verify.cmd before updating anything. Wait for **SHA-256 OK**. This may take several minutes. Then run Dev Manager.cmd. Shortcuts from the original PC may contain obsolete paths.
+**Moving data to another PC.** Keep one Dev Manager installation in TOOLS on each PC. Transfer Models and the optional Strata-components under AI. Start the application from TOOLS and select the local Models directory. Data-only transfers require no KIT.sha256, extra launcher or application copy. Choose the full portable kit only when a separate application is explicitly required.
+
+**Inkling Vision on Strata.** In Scenarios → Local agent, choose Strata → Inkling 2 Mini IQ3_S, enable Vision, select the native engine and point to Models. Start at 32K or try 16K if memory is tight. Review the download size, prepare the profile and start the server. Web opens Strata's chat. The GGUF is shared with llama.cpp. The wizard checks Strata's Vision v2 reader and two tokenizer files. SQ-10 remains text-only in the wizard.
+
+**Full export including the app only.** Copy the entire AI directory to a local data drive. E:\AI should contain Verify.cmd, Dev Manager.cmd, KIT.sha256, Models and Audion Dev Manager side by side. Strata also needs Strata-components. Run Verify.cmd before updating anything. Wait for **SHA-256 OK**. This may take several minutes. Then run Dev Manager.cmd. Shortcuts from the original PC may contain obsolete paths.
 
 **Application only.** Run Start.exe and open **Scenarios → Local agent**. Choose the Models directory, GPU, one model and a client. Review download size and installations. **Prepare** retrieves missing files and checks weights. To move to another computer, use the portable kit scenario with a destination that does not exist yet. The kit contains the models and engines selected at build time. Read README.md for its inventory.
 
@@ -78,7 +82,7 @@ Strata Qwen4 uses three paths relative to Models. Text needs the first two.
 - `ngram\Qwen4-35B-A3B-ngram-Q8_0.gguf` holds the 21.76 GB PLE table. Keep its original name and location.
 - `mmproj-BF16.gguf` is the 0.90 GB Vision projector for reading images. Image generation is separate.
 
-Allow roughly 20 GiB plus a margin for first-run preparation in Models\Strata. On a clean RTX 5070 test the checksum took 27 seconds, planning about 6 seconds and preparation plus startup 108 seconds. Wait for readiness before opening another instance. Start with **PLE Auto**. If RAM is scarce, open **Generation**, select **PLE from SSD** and restart the server. This requests disabling automatic table placement in RAM. OS caching can still occur. DFlash starts off. Strata Inkling here is text only. For Inkling images use llama.cpp with its projector or compatible Basalt.
+Allow roughly 20 GiB plus a margin for first-run preparation in Models\Strata. On a clean RTX 5070 test the checksum took 27 seconds, planning about 6 seconds and preparation plus startup 108 seconds. Wait for readiness before opening another instance. Start with **PLE Auto**. If RAM is scarce, open **Generation**, select **PLE from SSD** and restart the server. This requests disabling automatic table placement in RAM. OS caching can still occur. DFlash starts off. 
 
 ## 3. First chat and Vision check
 

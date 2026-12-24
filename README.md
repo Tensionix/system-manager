@@ -10,13 +10,12 @@
 
 **Version 2.29.0** · 2026-12-24 · 66.9 MB
 
-- [Direct download](https://dl.audion.dev/system-manager/2.29.0/Audion_Dev_Manager_v2.29.0.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/system-manager/2.29.0/Audion_Dev_Manager_v2.29.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/system-manager) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/system-manager/releases/tag/v2.29.0)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 86674e6ce25714fcb2e5ea1159dc7a97bbc76b289901d83ab3c3a4e704bafa1c`
+`SHA-256: ecdc03aaa0b038a7b5a7729007b775b13b222ca0903f0c9cd80e8968aebf47e1`
 
 ---
 
@@ -34,6 +33,10 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
 - [Single-PC workspace](#single-pc-workspace)
 - [Model downloads](#model-downloads)
 - [Why](#why)
+
+**Inkling Vision on Strata.** In Scenarios → Local agent, choose Strata → Inkling 2 Mini IQ3_S, enable Vision, select the native engine and point to Models. Start at 32K or try 16K if memory is tight. Review the download size, prepare the profile and start the server. Web opens Strata's chat. The GGUF is shared with llama.cpp. The wizard checks Strata's Vision v2 reader and two tokenizer files. SQ-10 remains text-only in the wizard.
+
+**Moving data to another PC.** Keep one Dev Manager installation in TOOLS on each PC. Transfer Models and the optional Strata-components under AI. Start the application from TOOLS and select the local Models directory. Data-only transfers require no KIT.sha256, extra launcher or application copy. Choose the full portable kit only when a separate application is explicitly required.
 
 **One application, separate weights.** Open `Start.exe` in your permanent application directory, for example `S:\TOOLS\Audion Dev Manager`. In **Local AI → Servers → Model folder**, select `S:\AI\Models` and click **Save on this PC**. Use your actual paths. If both directories survive a Windows reinstall, reuse them without making another copy.
 
@@ -57,7 +60,7 @@ Use this scenario to transfer a single folder to another PC. It creates an indep
 
 1. Choose the source Models directory and check individual variants for the target GPU. For example, an RTX 4070 can use Glimmer on Strata and Inkling or Gemma on llama.cpp. Basalt is available on compatible SM 12.0 Blackwell cards.
 2. Check the actual engine path in the plan. The wizard can use Portable from the running manager or from an existing kit beside Models. Specify Portable explicitly if several copies exist.
-3. Vision adds Q8_0 for Strata Glimmer, BF16 for Strata Qwen4 and matching projectors for llama.cpp. Basalt has built-in support. MTP / DFlash adds matching files for Gemma on llama.cpp and Glimmer on Strata. Shared files are copied once.
+3. Vision adds Q8_0 for Strata Glimmer, Vision v2 and the tokenizer for Strata Inkling IQ3_S, BF16 for Strata Qwen4 and matching projectors for llama.cpp. Basalt has built-in support. MTP / DFlash adds matching files for Gemma on llama.cpp and Glimmer on Strata. Shared files are copied once.
 4. Choose a new folder on a local non-system volume, for example `E:\AI`. The picker adds AI to the chosen parent. An existing destination is refused. Review missing files and available space. Click **Build**, wait for SHA-256 verification and read the launch results for each engine if enabled.
 5. Transfer the whole directory. Install the GPU driver, run **Verify.cmd** before updating, then **Dev Manager.cmd**. Check the local GPU, Models directory, port and a short reply. Recreate IDE and MCP connections as needed. Accounts and chat history are outside this kit.
 
